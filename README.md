@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://maudesgames.com/"><img src="https://maudesgames.com/wp-content/uploads/2026/12/mg-logo-compressed.webp" width="150" alt="Maude's Games"></a>
+<a href="https://maudesgames.com/"><img src="https://maudesgames.com/wp-content/uploads/2026/12/mg-logo-compressed.webp" width="100" alt="Maude's Games"></a>
 
 ### Discover your next way to play.
 
