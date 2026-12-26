@@ -75,5 +75,5 @@ Consistent navigation and shared page elements help players move between browsin
 ---
 
 <p align="center">
-<a href="https://maudesgames.com/"><img src="./docs/buttons/studio.svg" height="40" alt="Explore studio"></a> <a href="https://wa.me/923190117360"><img src="./docs/buttons/contact.svg" height="40" alt="Contact me on WhatsApp"></a>
+<a href="https://maudesgames.com/"><img src="./docs/buttons/studio.svg" height="40" alt="Explore studio"></a> <a href="https://wa.me/923190117360"><img src="./docs/buttons/contact-me.svg" height="40" alt="Contact me on WhatsApp"></a>
 </p>
