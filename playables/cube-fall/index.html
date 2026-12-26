@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="ad.orientation" content="portrait">
+<title>Cube Fall - Playable Ad</title>
+<style>
+html,body{margin:0;height:100%;background:#1a0f08;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:"Trebuchet MS",Arial,sans-serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;aspect-ratio:9/20;height:100%;max-width:100%;max-height:100%}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(25,10,0,.75);text-align:center;color:#fff}
+#end h1{font-size:9vmin;margin:0 0 6px;color:#f4ff3a;text-shadow:0 3px 0 #5a4a00}
+#end p{font-size:5vmin;margin:4px 0}
+#cta{display:inline-block;margin-top:26px;padding:16px 44px;font-size:7vmin;font-weight:bold;color:#fff;background:linear-gradient(#ff7a5e,#d9231a);border:3px solid #fff;border-radius:60px;box-shadow:0 6px 0 #8f130d;text-decoration:none;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+</style></head><body>
+<div id="wrap"><div id="stage"><canvas id="c"></canvas>
+<div id="end"><h1 id="et">Great Job!</h1><p id="es"></p>
+<a id="cta" href="#">PLAY GAME</a></div></div></div>
+<script>
+/* Website adapter: notify the homepage; never navigate the embedded frame. */
+(function () {
+  var token = new URLSearchParams(location.hash.slice(1)).get('session');
+  var game = "cube-fall";
+  var store = "https://play.google.com/store/apps/details?id=com.maudesgames.cubefall";
+  var completed = false;
+  function send(action) {
+    if (window.parent !== window) {
+      window.parent.postMessage({type:'mg-playable', game:game, session:token, action:action}, '*');
+    } else if (store && (action === 'store' || action === 'complete')) {
+      setTimeout(function () { location.assign(store); }, action === 'complete' ? 2000 : 0);
+    }
+  }
+  window.mgPlayable = {
+    complete:function () { if (!completed) { completed = true; send('complete'); } },
+    store:function () { send('store'); }
+  };
+  window.addEventListener('error', function () { send('error'); });
+  window.addEventListener('DOMContentLoaded', function () { send('ready'); });
+})();
+</script>
+<script>
+/* ===== PLAY STORE LINK (shown on the end-screen PLAY GAME button) ===== */
+var STORE_URL = "https://play.google.com/store/apps/details?id=com.maudesgames.cubefall";
+/* ====================================================================== */
+function openStore(){ window.mgPlayable.store(); }
+var A={"cube": "", "std": "", "crack": ["", "", "", ""], "speed": ["", "", "", ""], "spike": "", "ceil": "", "wall": ""};
+var W=360,H=800,SPK=40,CW=50,CH=48,PW=105,PH=18,GAME_TIME=45,GAP=135;
+var cv=document.getElementById("c"),g=cv.getContext("2d"),stage=document.getElementById("stage");
+function fit(){var d=Math.min(window.devicePixelRatio||1,2),r=stage.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+addEventListener("resize",fit);fit();
+function img(s){var i=new Image();i.src=s;return i}
+var I={cube:img(A.cube),std:img(A.std),spike:img(A.spike),ceil:img(A.ceil),wall:img(A.wall),crack:A.crack.map(img),speed:A.speed.map(img)};
+var st="ready",paused=false,t=0,score=0,R=75,wallOff=0,rowAcc=0,plats=[],fx=[],shake=0,dead=false;
+var C={x:W/2-CW/2,y:300,vx:0,vy:0,on:null,sq:0,tilt:0};
+var held={},snd_;
+var AC;function snd(f,d,ty,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),q=AC.createGain();o.type=ty||"sine";o.frequency.value=f;q.gain.value=v||.07;q.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(q);q.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function mk(x,y,type){var p={x:x,y:y,type:type,dir:0,spd:0,ct:-1,broken:false,vy:0,rot:0,al:1,scored:false};
+  if(type=="speed"){p.dir=Math.random()<.5?-1:1;p.spd=1+((Math.random()*Math.min(4,1+t/8))|0);if(p.spd>4)p.spd=4}return p}
+function pickType(two){var r=Math.random();if(t<5)return "std";
+  if(t<12)return r<.6?"std":r<.8?"crack":"speed";
+  if(r<.4)return "std";if(r<.62)return "crack";if(r<.85)return "speed";return two?"spike":"crack"}
+function spawnRow(y){
+  var n=Math.random()<.55?2:1,xs=[];
+  if(n==1)xs=[rnd(10,W-PW-10)];else{var a=rnd(8,95);xs=[a,rnd(a+PW+35,W-PW-8)]}
+  var ts=xs.map(function(){return pickType(n==2)});
+  if(n==2&&ts[0]=="spike"&&ts[1]=="spike")ts[1]="std";
+  if(n==2&&Math.random()<.5)xs.reverse();
+  xs.forEach(function(x,i){plats.push(mk(x,y,ts[i]))})}
+function init(){plats=[];var p=mk(W/2-PW/2,420,"std");plats.push(p);C.on=p;C.y=p.y-CH;
+  for(var y=420+GAP;y<H+GAP;y+=GAP)spawnRow(y);for(var y=420-GAP;y>120;y-=GAP)spawnRow(y);rowAcc=0}
+init();
+function die(msg){if(dead)return;dead=true;st="over";shake=.5;snd(110,.5,"sawtooth",.12);
+  for(var i=0;i<16;i++)fx.push({x:C.x+CW/2,y:C.y+CH/2,vx:rnd(-200,200),vy:rnd(-250,50),l:.8,c:"#e8261a",s:rnd(4,9)});
+  document.getElementById("et").textContent=msg||"Oh no!";document.getElementById("es").textContent="Score: "+score;
+  setTimeout(show,800)}
+function show(){window.mgPlayable.complete();document.getElementById("end").style.display="flex"}
+function puff(x,y){for(var i=0;i<6;i++)fx.push({x:x+rnd(-14,14),y:y,vx:rnd(-60,60),vy:rnd(-50,-5),l:.35,c:"#e9d3b4",s:rnd(3,5)})}
+function update(dt){
+  t+=dt;R=75+t*1.7;wallOff+=R*.5*dt;shake=Math.max(0,shake-dt);C.sq*=Math.pow(.001,dt);
+  // platforms
+  plats.forEach(function(p){
+    if(p.broken){p.vy+=1500*dt;p.y+=p.vy*dt;p.rot+=dt*2.5*(p.dir||1);p.al-=dt*1.4}else p.y-=R*dt;
+    if(p.ct>=0&&!p.broken){p.ct+=dt;if(p.ct>1.1){p.broken=true;p.dir=Math.random()<.5?-1:1;snd(200,.25,"square",.05);if(C.on==p)C.on=null}}
+  });
+  plats=plats.filter(function(p){return p.y>-60&&p.al>0});
+  rowAcc+=R*dt;if(rowAcc>=GAP){rowAcc-=GAP;spawnRow(H+10+rowAcc)}
+  // input
+  var d=(held.L?-1:0)+(held.R?1:0);
+  C.vx+=(d*235-C.vx)*Math.min(1,dt*14);C.tilt+=((C.vx/235*.12)-C.tilt)*Math.min(1,dt*12);
+  if(C.on&&C.on.type=="speed")C.x+=C.on.dir*(50+C.on.spd*40)*dt;
+  C.x+=C.vx*dt;C.x=Math.max(0,Math.min(W-CW,C.x));
+  var cx=C.x+CW/2;
+  if(C.on){var p=C.on;if(p.broken||cx<p.x-6||cx>p.x+PW+6)C.on=null;else{C.y=p.y-CH;C.vy=0}}
+  if(!C.on){
+    var pb=C.y+CH;C.vy=Math.min(750,C.vy+1600*dt);C.y+=C.vy*dt;var nb=C.y+CH,best=null;
+    plats.forEach(function(p){if(p.broken)return;var top=p.y,prev=top+R*dt;
+      if(pb<=prev+2&&nb>=top&&cx>=p.x-6&&cx<=p.x+PW+6&&(!best||top<best.y))best=p});
+    if(best){C.y=best.y-CH;C.vy=0;C.sq=.22;puff(cx,best.y);
+      if(best.type=="spike"){C.on=best;die();return}
+      C.on=best;snd(260,.08,"triangle",.06);if(!best.scored){best.scored=true;score++}
+      if(best.type=="crack"&&best.ct<0)best.ct=0}
+    else if(C.y>H-6){die();return}
+  }
+  if(C.y<SPK-6){die();return}
+  fx.forEach(function(f){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=(f.c=="#e8261a"?600:0)*dt;f.l-=dt});fx=fx.filter(function(f){return f.l>0});
+  if(t>=GAME_TIME){st="over";document.getElementById("et").textContent="Great Job!";document.getElementById("es").textContent="Score: "+score;snd(660,.2);setTimeout(show,150)}
+}
+// ---- drawing ----
+function drawWall(){var im=I.wall;if(!im.complete)return;var th=W*im.height/im.width,o=wallOff%th;for(var y=-th+o;y<H;y+=th)g.drawImage(im,0,Math.floor(y),W,Math.ceil(th)+1)}
+function drawPlat(p){var im;g.save();g.globalAlpha=Math.max(0,p.al);
+  if(p.type=="std")im=I.std;else if(p.type=="crack")im=I.crack[Math.min(3,Math.floor(Math.max(0,p.ct)/.28))];
+  else if(p.type=="speed")im=I.speed[p.spd-1];else im=I.spike;
+  var h=p.type=="spike"?PW*im.height/im.width:PH,x=p.x,y=p.y;
+  if(p.broken){g.translate(x+PW/2,y+h/2);g.rotate(p.rot);x=-PW/2;y=-h/2}
+  else if(p.type=="crack"&&p.ct>0)x+=Math.sin(p.ct*60)*1.2;
+  if(im.complete){if(p.type=="speed"&&p.dir>0){g.translate(x+PW/2,0);g.scale(-1,1);g.drawImage(im,-PW/2,y,PW,h)}else g.drawImage(im,x,y,PW,h)}
+  g.restore()}
+function drawCube(){var im=I.cube;if(!im.complete||dead)return;g.save();g.translate(C.x+CW/2,C.y+CH);g.rotate(C.tilt);g.scale(1+C.sq*.6,1-C.sq);g.drawImage(im,-CW/2,-CH,CW,CH);g.restore()}
+function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function drawHUD(){
+  var ci=I.ceil;if(ci.complete)for(var x=-10;x<W;x+=131)g.drawImage(ci,x,0,131,SPK);
+  g.beginPath();g.arc(40,84,29,0,7);g.fillStyle="#f6a21a";g.fill();g.lineWidth=5;g.strokeStyle="#ffe9a0";g.stroke();
+  g.fillStyle="#fff8e6";rr(30,72,8,24,3);g.fill();rr(43,72,8,24,3);g.fill();
+  g.font="bold 28px 'Chalkboard SE','Comic Sans MS','Trebuchet MS',Arial";g.textAlign="right";var s="Score: "+score;g.lineWidth=6;g.strokeStyle="#3b3b00";g.lineJoin="round";g.strokeText(s,W-18,80);g.fillStyle="#f4ff2a";g.fillText(s,W-18,80);
+  g.fillStyle="rgba(0,0,0,.4)";g.fillRect(0,H-8,W,8);g.fillStyle="#f6a21a";g.fillRect(0,H-8,W*Math.min(1,t/GAME_TIME),8);
+  var rem=Math.max(0,Math.ceil(GAME_TIME-t));g.font="bold 14px Arial";g.textAlign="center";g.lineWidth=3;g.strokeStyle="rgba(0,0,0,.7)";var ts="0:"+(rem<10?"0":"")+rem;g.strokeText(ts,W/2,H-16);g.fillStyle="#fff";g.fillText(ts,W/2,H-16)}
+function drawHint(){var a=.5+.5*Math.sin(performance.now()/250);
+  g.fillStyle="rgba(0,0,0,.5)";g.fillRect(0,0,W,H);g.strokeStyle="rgba(255,255,255,.6)";g.setLineDash([8,8]);g.lineWidth=2;g.beginPath();g.moveTo(W/2,150);g.lineTo(W/2,H-60);g.stroke();g.setLineDash([]);
+  g.textAlign="center";g.font="bold 28px 'Trebuchet MS',Arial";g.fillStyle="#fff";g.strokeStyle="#3a1a00";g.lineWidth=6;
+  g.strokeText("HOLD TO MOVE",W/2,250);g.fillText("HOLD TO MOVE",W/2,250);
+  g.font="bold 22px Arial";["Don't touch the spikes!","Land on the platforms"].forEach(function(s,i){g.strokeText(s,W/2,285+i*28);g.fillText(s,W/2,285+i*28)});
+  g.font="bold 60px Arial";g.fillStyle="rgba(255,255,255,"+(.5+.5*a)+")";g.fillText("\u25C0",W/4-a*14,640);g.fillText("\u25B6",3*W/4+a*14,640);
+  g.font="bold 18px Arial";g.fillText("LEFT",W/4,672);g.fillText("RIGHT",3*W/4,672)}
+function render(){
+  g.setTransform(cv.width/W,0,0,cv.height/H,0,0);g.clearRect(0,0,W,H);
+  g.save();if(shake>0)g.translate(rnd(-5,5)*shake*2,rnd(-5,5)*shake*2);
+  drawWall();plats.forEach(drawPlat);drawCube();
+  fx.forEach(function(f){g.globalAlpha=Math.min(1,f.l*3);g.fillStyle=f.c;g.fillRect(f.x,f.y,f.s,f.s);g.globalAlpha=1});
+  drawHUD();g.restore();
+  if(st=="ready")drawHint();
+  if(paused){g.fillStyle="rgba(0,0,0,.55)";g.fillRect(0,0,W,H);g.fillStyle="#fff";g.font="bold 30px Arial";g.textAlign="center";g.fillText("PAUSED - tap to resume",W/2,H/2)}}
+var last=performance.now();
+function loop(n){var dt=Math.min(.05,(n-last)/1000);last=n;if(st=="play"&&!paused)update(dt);else if(st=="over"){shake=Math.max(0,shake-dt);fx.forEach(function(f){f.x+=f.vx*dt;f.y+=f.vy*dt;f.vy+=600*dt;f.l-=dt});fx=fx.filter(function(f){return f.l>0})}
+  render();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+// ---- input: left half = move left while held, right half = move right while held ----
+var ptrs={};
+function sideOf(e){var r=cv.getBoundingClientRect();return (e.clientX-r.left)<r.width/2?"L":"R"}
+function recalc(){held={};for(var k in ptrs)held[ptrs[k]]=true}
+cv.addEventListener("pointerdown",function(e){e.preventDefault();
+  var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H;
+  if(st=="play"&&Math.hypot(x-40,y-84)<34){paused=!paused;return}
+  if(paused){paused=false;return}
+  if(st=="ready"){st="play";snd(440,.1)}
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}ptrs[e.pointerId]=sideOf(e);recalc()});
+cv.addEventListener("pointermove",function(e){if(ptrs[e.pointerId]){ptrs[e.pointerId]=sideOf(e);recalc()}});
+["pointerup","pointercancel","lostpointercapture"].forEach(function(n){cv.addEventListener(n,function(e){delete ptrs[e.pointerId];recalc()})});
+var kh={};document.addEventListener("keydown",function(e){if(e.code=="ArrowLeft"||e.code=="KeyA")kh.L=1;if(e.code=="ArrowRight"||e.code=="KeyD")kh.R=1;if(st=="ready"&&(kh.L||kh.R))st="play";held.L=kh.L;held.R=kh.R});
+document.addEventListener("keyup",function(e){if(e.code=="ArrowLeft"||e.code=="KeyA")kh.L=0;if(e.code=="ArrowRight"||e.code=="KeyD")kh.R=0;held.L=kh.L;held.R=kh.R});
+var cta=document.getElementById("cta");cta.href=STORE_URL||"#";cta.addEventListener("click",function(e){e.preventDefault();openStore()});
+</script></body></html>

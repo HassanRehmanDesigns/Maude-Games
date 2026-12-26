@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="ad.orientation" content="portrait">
+<title>Quiz Time - Playable Ad</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#2a1450;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;font-family:"Trebuchet MS",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;left:0;top:0;width:360px;height:800px;transform-origin:0 0;overflow:hidden;background:#e9d5d8 url() center/cover}
+#stage:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.1),rgba(255,235,240,.35) 45%,rgba(60,20,100,.25))}
+.abs{position:absolute}
+.plate{left:10px;top:12px;width:196px;height:66px;border-radius:16px;background:linear-gradient(#7b3fe0,#4b1fa3);border:3px solid #cdb6ff;box-shadow:0 4px 0 #2b0f66;color:#fff}
+.plate img{position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:50%;border:3px solid #e8d9ff;object-fit:cover}
+.plate b{position:absolute;left:66px;top:5px;font-size:11px;letter-spacing:1px;color:#d9c8ff}
+.plate span{position:absolute;left:66px;top:19px;font-size:12px;font-weight:bold;letter-spacing:.5px;white-space:nowrap}
+.stars{position:absolute;left:64px;top:36px;font-size:16px;letter-spacing:1px;color:rgba(255,255,255,.35)}
+.stars i{font-style:normal}.stars i.on{color:#ffc928;text-shadow:0 0 4px #ff9d00}
+.timer{left:226px;top:14px;width:124px;height:54px;border-radius:27px;background:linear-gradient(#7b3fe0,#4b1fa3);border:3px solid #cdb6ff;box-shadow:0 4px 0 #2b0f66;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:30px;font-weight:bold}
+.timer.low{animation:blink .5s infinite}@keyframes blink{50%{background:#c0182b}}
+.title{left:0;width:360px;top:84px;text-align:center;font-size:50px;font-weight:900;font-style:italic;line-height:1;letter-spacing:1px;-webkit-text-stroke:7px #1b1f6b;paint-order:stroke fill;color:#fff;text-shadow:0 5px 0 #1b1f6b}
+.title em{color:#ffd400}
+.rib{left:70px;width:220px;top:140px;height:22px;background:linear-gradient(#4b1fa3,#2e1272);border:2px solid #cdb6ff;border-radius:8px;color:#e8d9ff;font-size:8.5px;font-weight:bold;letter-spacing:.6px;text-align:center;line-height:19px}
+.qtab{left:20px;top:318px;width:128px;height:28px;background:linear-gradient(#7b3fe0,#4b1fa3);border-radius:12px 12px 0 0;border:3px solid #cdb6ff;border-bottom:0;color:#fff;font-weight:bold;font-size:12px;letter-spacing:1px;line-height:24px;padding-left:14px}
+.qbox{left:14px;top:342px;width:332px;height:100px;background:#fff;border:4px solid #7b3fe0;border-radius:6px 16px 16px 16px;box-shadow:0 4px 0 #2b0f66;display:flex;align-items:center;justify-content:center;padding:8px 12px;text-align:center;font-weight:bold;color:#1c1840;line-height:1.25}
+.opt{left:14px;width:332px;height:54px;border-radius:12px;background:#fff;border:3px solid #cdb6ff;box-shadow:0 4px 0 #b9a6e8;display:flex;align-items:center;padding:0 10px 0 60px;font-weight:bold;font-size:14px;color:#1c1840;text-align:center;justify-content:center;line-height:1.15;cursor:pointer;transition:transform .08s}
+.opt:active{transform:scale(.98)}
+.opt u{position:absolute;left:-3px;top:-3px;bottom:-3px;width:52px;border-radius:12px 22px 22px 12px;color:#fff;font-size:26px;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.opt.ok{background:#8df08a;border-color:#2aa52a;box-shadow:0 4px 0 #1b7a1b}.opt.bad{background:#ff9a9a;border-color:#d02828;box-shadow:0 4px 0 #8f1414;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sc{left:14px;top:700px;width:332px;height:88px;border-radius:14px;background:linear-gradient(#2c1670,#1b0c4d);border:3px solid #a58cf0;color:#fff}
+.sc h4{margin:0;height:24px;line-height:22px;text-align:center;font-size:12px;letter-spacing:1px;background:linear-gradient(#7b3fe0,#4b1fa3);border-radius:10px 10px 0 0}
+.sc div{position:absolute;top:30px;width:50%;text-align:center;font-size:12px;font-weight:bold;letter-spacing:.5px}
+.sc div i{display:block;font-style:normal;font-size:28px;margin-top:2px}
+.sc .c{left:0;color:#6dff6d}.sc .w{left:50%;color:#ff6b6b}
+.sc .c:before,.sc .w:before{content:"";position:absolute;left:18px;top:6px;width:30px;height:30px;border-radius:50%}
+.sc .c:before{background:#2fb52f url(" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M8 16l5 5 9-11' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E")}
+.sc .w:before{background:#d82f45 url(" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 9l12 12M21 9L9 21' stroke='white' stroke-width='4'/%3E%3C/svg%3E")}
+#bar{left:0;bottom:0;height:6px;background:#ffd84a;width:0}
+#hint{left:0;width:360px;top:282px;text-align:center;font-size:20px;font-weight:bold;color:#fff;text-shadow:0 2px 4px #000;animation:pulse .8s infinite;pointer-events:none}
+@keyframes pulse{50%{opacity:.35}}
+#pop{left:0;width:360px;top:300px;text-align:center;font-size:34px;font-weight:900;color:#fff;-webkit-text-stroke:5px #1b1f6b;paint-order:stroke fill;opacity:0;pointer-events:none}
+#pop.go{animation:pop .7s}@keyframes pop{0%{opacity:1;transform:scale(.6)}30%{transform:scale(1.15)}100%{opacity:0;transform:translateY(-40px)}}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(30,10,70,.85);text-align:center;color:#fff}
+#end h1{font-size:40px;margin:0 0 6px;color:#ffd400;text-shadow:0 4px 0 #1b1f6b}
+#end p{font-size:20px;margin:4px 0}
+#cta{display:inline-block;margin-top:28px;padding:16px 44px;font-size:28px;font-weight:bold;color:#fff;background:linear-gradient(#ff8a5e,#e0391a);border:3px solid #fff;border-radius:60px;box-shadow:0 6px 0 #8f1f0d;text-decoration:none;animation:pulse2 1s infinite}
+@keyframes pulse2{50%{transform:scale(1.09)}}
+</style></head><body>
+<div id="stage">
+ <div class="abs plate"><img src=""><b>LEVEL <span id="lv" style="position:static;font-size:11px">1</span></b><span id="ln">THE HUSTLE YEARS</span><div class="stars" id="st"></div></div>
+ <div class="abs timer" id="tm"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="#fff" stroke-width="3"/><path d="M13 7v6l4 3" fill="none" stroke="#fff" stroke-width="3"/></svg><span id="tt">55</span></div>
+ <div class="abs title">QUIZ <em>TIME!</em></div>
+ <div class="abs rib">ANSWER AS MANY QUESTIONS AS YOU CAN!</div>
+ <div class="abs qtab">QUESTION</div><div class="abs qbox" id="q"></div>
+ <div id="opts"></div>
+ <div class="abs sc"><h4>YOUR SCORE</h4><div class="c">CORRECT<i id="nc">0</i></div><div class="w">WRONG<i id="nw">0</i></div></div>
+ <div class="abs" id="bar"></div><div class="abs" id="hint">TAP THE RIGHT ANSWER!</div><div class="abs" id="pop"></div>
+ <div id="end"><h1 id="et">Time's Up!</h1><p id="es1"></p><p id="es2"></p><a id="cta" href="#">PLAY GAME</a></div>
+</div>
+<script>
+/* Website adapter: notify the homepage; never navigate the embedded frame. */
+(function () {
+  var token = new URLSearchParams(location.hash.slice(1)).get('session');
+  var game = "office-odyssey-quiz";
+  var store = "https://play.google.com/store/apps/details?id=com.maudesgames.maudenatashaofficeodyssey";
+  var completed = false;
+  function send(action) {
+    if (window.parent !== window) {
+      window.parent.postMessage({type:'mg-playable', game:game, session:token, action:action}, '*');
+    } else if (store && (action === 'store' || action === 'complete')) {
+      setTimeout(function () { location.assign(store); }, action === 'complete' ? 2000 : 0);
+    }
+  }
+  window.mgPlayable = {
+    complete:function () { if (!completed) { completed = true; send('complete'); } },
+    store:function () { send('store'); }
+  };
+  window.addEventListener('error', function () { send('error'); });
+  window.addEventListener('DOMContentLoaded', function () { send('ready'); });
+})();
+</script>
+<script>
+/* ===== PLAY STORE LINK (end-screen PLAY GAME button) ===== */
+var STORE_URL="https://play.google.com/store/apps/details?id=com.maudesgames.maudenatashaofficeodyssey";
+/* ========================================================= */
+function openStore(){ window.mgPlayable.store(); }
+var GAME_TIME=55,LEVEL_NAMES={1:"THE HUSTLE YEARS",2:"THE RISING STAR"};
+/* QUESTION BANK: [question, CORRECT answer, wrong, wrong, wrong]  (order of answers is shuffled in game) */
+var BANK={1:[
+["What does BIOS stand for?","Basic Input/Output System","Basic Internal Operating System","Binary Input Operating Software","Basic Integrated Output System"],
+["What is the primary purpose of the BIOS?","Initialize hardware and start the operating system","Manage files","Connect to the internet","Install applications"],
+["BIOS is best described as:","Firmware","RAM","Hard drive software","An operating system"],
+["Where is BIOS firmware stored?","ROM/Flash memory chip","RAM","Hard drive","CPU Cache"],
+["What does POST stand for?","Power-On Self-Test","Power Operating System Test","Peripheral Operating System Test","Program Operating Startup Test"],
+["Which component stores BIOS configuration settings?","CMOS","RAM","CPU Cache","SSD"],
+["What powers the CMOS memory when the computer is turned off?","CMOS battery","Power supply","CPU","RAM"],
+["Which BIOS menu is typically used to change the boot order?","Boot","Main","Security","Exit"],
+["Updating BIOS firmware is commonly called:","Flashing the BIOS","Formatting","Partitioning","Imaging"],
+["Which component performs most mathematical calculations in a computer?","CPU","RAM","Motherboard","Hard Drive"],
+["Which component temporarily stores data currently being used by the CPU?","RAM","SSD","Hard Drive","CMOS"],
+["Which type of memory loses its contents when power is removed?","RAM","ROM","SSD","Flash BIOS"],
+["Which computer component connects the CPU, RAM, storage devices, and expansion cards?","Motherboard","Power Supply","Hard Drive","Heat Sink"],
+["CPU clock speed is commonly measured in:","GHz","MB","RPM","DPI"],
+["Which cache level is generally the fastest?","L1 Cache","L3 Cache","L2 Cache","Virtual Memory"],
+["Which expansion slot is the current standard for modern graphics cards?","PCI Express (PCIe)","ISA","PCI","AGP"],
+["SATA stands for:","Serial Advanced Technology Attachment","System Advanced Technology Access","Standard Access Transfer Adapter","Storage Array Technology Adapter"],
+["Which storage device contains no moving mechanical parts?","SSD","HDD","DVD","Blu-ray Disc"],
+["Which HDD component reads and writes data?","Read/Write Head","Spindle","Power Connector","Heat Sink"],
+["Which RAID level provides data redundancy through mirroring?","RAID 1","RAID 0","RAID 5","RAID 10"],
+["Which file system is commonly used by modern Windows operating systems?","NTFS","FAT12","FAT16","FAT32"],
+["Approximately how much data can a single-layer DVD store?","4.7 GB","700 MB","2 GB","25 GB"],
+["What does DIMM stand for?","Dual Inline Memory Module","Dual Integrated Memory Module","Dynamic Inline Memory Module","Digital Inline Memory Module"],
+["Which memory module is commonly used in laptops?","SO-DIMM","DIMM","ECC DIMM","PCIe DIMM"],
+["Thermal paste is applied to:","The CPU and heat sink","RAM modules","Hard drives","Power supply cables"],
+["Which device converts AC power from the wall outlet into DC power used by the computer?","Power Supply Unit (PSU)","UPS","Voltage Regulator","Motherboard"],
+["What does UPS stand for?","Uninterruptible Power Supply","Universal Power System","Unified Power Source","Universal Protection System"],
+["What does ESD stand for?","Electrostatic Discharge","Electrical System Device","External Storage Drive","Electronic System Distribution"]],
+2:[
+["Which type of life insurance provides coverage for a specified period?","Term Life","Whole Life","Universal Life","Variable Life"],
+["Which type of life insurance accumulates cash value?","Whole Life","Term Life","Credit Life","Decreasing Term"],
+["What is the primary purpose of life insurance?","Provide financial protection for beneficiaries","Build retirement income","Pay investment dividends","Eliminate taxes"],
+["Which type of term insurance has a death benefit that decreases over time?","Decreasing Term","Level Term","Renewable Term","Convertible Term"],
+["Who evaluates an applicant's insurability before a policy is issued?","Underwriter","Agent","Beneficiary","Policyowner"],
+["Which underwriting classification represents the lowest insurance risk?","Preferred Risk","Standard Risk","Substandard Risk","Declined Risk"],
+["What is the purpose of the Medical Information Bureau (MIB)?","Share underwriting medical information among insurers","Process claims","Verify beneficiary information","Issue licenses"],
+["What does a renewable term policy allow the insured to do?","Renew coverage without proving insurability","Increase cash value","Borrow against the policy","Skip premium payments"],
+["Which permanent life insurance policy offers guaranteed cash value and fixed premiums?","Whole Life","Universal Life","Variable Life","Term Life"],
+["What is a policy loan?","A loan against the policy's cash value","A loan from a bank","A loan from the beneficiary","A government loan"],
+["Universal Life insurance is best known for offering what feature?","Flexible premiums","Fixed dividends","Guaranteed stock returns","No underwriting"],
+["Which life insurance policy generally has the lowest initial premium?","Term Life","Whole Life","Universal Life","Variable Life"],
+["Who has the legal right to change beneficiaries or assign ownership of a life insurance policy?","The Policyowner","The Insured","The Beneficiary","The Underwriter"],
+["What is the purpose of the grace period provision?","Allow late premium payment without immediate lapse","Increase the death benefit","Build cash value","Change the beneficiary"],
+["What is the primary purpose of the reinstatement provision?","Restore a lapsed policy if requirements are met","Increase the death benefit","Reduce premiums","Convert term to whole life"],
+["Which beneficiary designation cannot be changed without the beneficiary's consent?","Irrevocable","Primary","Contingent","Revocable"],
+["Which assignment is commonly used to secure a loan?","Collateral Assignment","Revocable Assignment","Irrevocable Assignment","Beneficiary Assignment"],
+["Which settlement option guarantees payments for the beneficiary's entire lifetime?","Life Income","Interest Only","Fixed Amount","Lump Sum"],
+["Which rider waives premium payments if the insured becomes totally disabled?","Waiver of Premium Rider","Accidental Death Rider","Guaranteed Insurability Rider","Family Rider"],
+["Which rider allows early access to part of the death benefit if the insured is terminally ill?","Accelerated Benefit Rider","Juvenile Rider","Cost of Living Rider","Return of Premium Rider"],
+["Which provision gives the policyowner time to review a newly delivered policy and return it for a full refund?","Free Look Period","Grace Period","Reinstatement","Contestability Period"],
+["What is the contestability period designed to protect against?","Material misrepresentation in the application","Late premium payments","Policy loans","Dividend payments"],
+["What is insurable interest required to prevent?","Wagering on another person's life","High premiums","Policy loans","Dividend payments"],
+["Which principle requires both the insurer and applicant to act honestly?","Utmost Good Faith","Indemnity","Contribution","Subrogation"],
+["Which type of insurer is owned by its policyholders?","Mutual Insurer","Stock Insurer","Reciprocal Insurer","Captive Insurer"],
+["Stock insurance companies primarily distribute profits to whom?","Shareholders","Policyowners","Beneficiaries","Agents"],
+["What is the primary purpose of underwriting?","Evaluate risk before issuing coverage","Maximize dividends","Collect premiums","Pay claims"],
+["Which type of beneficiary has first claim to the death benefit?","Primary Beneficiary","Contingent Beneficiary","Tertiary Beneficiary","Irrevocable Assignee"],
+["Which dividend option purchases additional permanent insurance that also earns dividends?","Paid-Up Additions","Cash Option","Interest Option","Premium Reduction"]]};
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=(Math.random()*(i+1))|0,t=a[i];a[i]=a[j];a[j]=t}return a}
+var stage=document.getElementById("stage");
+function fit(){var k=Math.min(innerWidth/360,innerHeight/800);stage.style.transform="scale("+k+")";stage.style.left=(innerWidth-360*k)/2+"px";stage.style.top=(innerHeight-800*k)/2+"px"}
+addEventListener("resize",fit);fit();
+var AC;function snd(f,d,ty,v){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),q=AC.createGain();o.type=ty||"sine";o.frequency.value=f;q.gain.value=v||.08;q.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(q);q.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+var pool=[],cur=null,locked=false,started=false,over=false,left=GAME_TIME,nc=0,nw=0,t0=0,COL=["#6b2fd0","#d6288f","#f59a1b","#2f8bf0"],LET="ABCD";
+(function(){var a=[];for(var l in BANK)BANK[l].forEach(function(q){a.push({l:+l,q:q})});pool=shuf(a)})();
+var sEl=document.getElementById("st");for(var i=0;i<7;i++)sEl.innerHTML+="<i>\u2605</i>";
+var oEl=document.getElementById("opts");
+function show(){
+  if(!pool.length)(function(){var a=[];for(var l in BANK)BANK[l].forEach(function(q){a.push({l:+l,q:q})});pool=shuf(a)})();
+  cur=pool.pop();var q=cur.q;document.getElementById("q").textContent=q[0];document.getElementById("q").style.fontSize=q[0].length>70?"14px":"16px";
+  document.getElementById("lv").textContent=cur.l;document.getElementById("ln").textContent=LEVEL_NAMES[cur.l]||"";
+  var ans=shuf(q.slice(1).map(function(a,i){return{a:a,ok:i==0}}));cur.ans=ans;oEl.innerHTML="";
+  ans.forEach(function(x,i){var d=document.createElement("div");d.className="abs opt";d.style.top=(454+i*58)+"px";d.innerHTML="<u style='background:"+COL[i]+"'>"+LET[i]+"</u><span></span>";d.lastChild.textContent=x.a;
+    d.addEventListener("pointerdown",function(e){e.preventDefault();pick(i,d)});oEl.appendChild(d)});
+  locked=false}
+function pop(txt){var p=document.getElementById("pop");p.textContent=txt;p.classList.remove("go");void p.offsetWidth;p.classList.add("go")}
+function pick(i,el){if(locked||over)return;
+  if(!started){started=true;t0=performance.now();document.getElementById("hint").style.display="none"}
+  locked=true;var ok=cur.ans[i].ok,kids=oEl.children;
+  if(ok){nc++;el.classList.add("ok");snd(880,.12);setTimeout(function(){snd(1320,.15)},90);pop(["GREAT!","CORRECT!","AWESOME!","NICE!"][nc%4]);
+    var st=sEl.children,n=Math.min(7,Math.floor(nc/2)+(nc>0?0:0));for(var s=0;s<7;s++)st[s].className=s<n||(s==n&&nc%2)?"on":""}
+  else{nw++;el.classList.add("bad");for(var k=0;k<4;k++)if(cur.ans[k].ok)kids[k].classList.add("ok");snd(150,.3,"sawtooth",.1);pop("OOPS!")}
+  document.getElementById("nc").textContent=nc;document.getElementById("nw").textContent=nw;
+  setTimeout(function(){if(!over)show()},ok?650:1100)}
+function tick(){if(started&&!over){left=Math.max(0,GAME_TIME-(performance.now()-t0)/1000);var s=Math.ceil(left);document.getElementById("tt").textContent=s;
+  document.getElementById("tm").className="abs timer"+(s<=10?" low":"");document.getElementById("bar").style.width=(100*(1-left/GAME_TIME))+"%";if(left<=0)finish()}
+  requestAnimationFrame(tick)}
+function finish(){window.mgPlayable.complete();over=true;snd(660,.3);document.getElementById("es1").textContent="Correct: "+nc+"   Wrong: "+nw;
+  document.getElementById("es2").textContent=nc>=8?"Quiz Master!":nc>=4?"Nice work!":"Keep learning!";
+  setTimeout(function(){document.getElementById("end").style.display="flex"},350)}
+var cta=document.getElementById("cta");cta.href=STORE_URL||"#";cta.addEventListener("click",function(e){e.preventDefault();openStore()});
+show();requestAnimationFrame(tick);
+</script></body></html>

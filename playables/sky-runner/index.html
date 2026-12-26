@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Playable Ad</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1b0f0a; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+</style>
+
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+/* Website adapter: notify the homepage; never navigate the embedded frame. */
+(function () {
+  var token = new URLSearchParams(location.hash.slice(1)).get('session');
+  var game = "sky-runner";
+  var store = "https://play.google.com/store/apps/details?id=com.maudesgames.skyrunner";
+  var completed = false;
+  function send(action) {
+    if (window.parent !== window) {
+      window.parent.postMessage({type:'mg-playable', game:game, session:token, action:action}, '*');
+    } else if (store && (action === 'store' || action === 'complete')) {
+      setTimeout(function () { location.assign(store); }, action === 'complete' ? 2000 : 0);
+    }
+  }
+  window.mgPlayable = {
+    complete:function () { if (!completed) { completed = true; send('complete'); } },
+    store:function () { send('store'); }
+  };
+  window.addEventListener('error', function () { send('error'); });
+  window.addEventListener('DOMContentLoaded', function () { send('ready'); });
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* Assets (WebP, base64) - generated from the game's own art          */
+  /* ------------------------------------------------------------------ */
+  var ASSETS = {"plane1":{"src":""},"plane2":{"src":""},"bg":{"src":""},"p_slim":{"src":""},"p_tall":{"src":""},"p_twin":{"src":""},"p_stack":{"src":""}};
+
+  /* ------------------------------------------------------------------ */
+  /* Tunables                                                            */
+  /* ------------------------------------------------------------------ */
+  var CFG = {
+    gravity: 1300,
+    thrust: 1750,
+    maxUp: 470,
+    maxDown: 560,
+    speed0: 250,
+    spacing0: 440,       // distance between pillars at the start...
+    spacing1: 290,       // ...and at the end of the run (gets denser)
+    gap0: 300,           // gap between top/bottom pillar at the start...
+    gap1: 240,           // ...and at the end of the run
+    speed1: 330,         // scroll speed at the end of the run
+    playSeconds: 45,     // the ad always runs this long, then shows the end card
+    respawnInvuln: 1.6   // seconds of protection after a crash respawn
+  };
+  var STORE_URL = 'https://play.google.com/store/apps/details?id=com.maudesgames.skyrunner';
+  // Inside Google Ads the click is handled by ExitApi.exit(). This fallback only runs
+  // when ExitApi does not exist (opening the file locally / quick testing).
+  // Set to false if you want a strictly ExitApi-only build.
+  var PREVIEW_FALLBACK = true;
+
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var imgs = {};
+  var dpr = 1, cssW = 0, cssH = 0, s = 1, W = 640, H = 720, u = 1;
+
+  /* ------------------------------------------------------------------ */
+  /* Helpers                                                             */
+  /* ------------------------------------------------------------------ */
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function rrect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h + 0); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  var FONT = '"Arial Rounded MT Bold","Trebuchet MS","Segoe UI",Arial,sans-serif';
+
+  function exitAd() { window.mgPlayable.store(); }
+
+  /* ------------------------------------------------------------------ */
+  /* Resize: world height is 720, grows taller on narrow screens         */
+  /* ------------------------------------------------------------------ */
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cssW = window.innerWidth; cssH = window.innerHeight;
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+    s = Math.min(cv.height / 720, cv.width / 640);
+    W = cv.width / s; H = cv.height / s;
+    u = clamp(Math.min(cssW, cssH) / 360, 0.9, 2.2);
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
+
+  /* ------------------------------------------------------------------ */
+  /* Game state                                                          */
+  /* ------------------------------------------------------------------ */
+  var state = 'intro';           // intro | play | dying | end
+  var T = 0;                     // global time
+  var plane, pillars, smoke, confetti, score, speed, runT, endT, shake, down, lastX, smokeT, inv, crashes;
+  var ctaRect = { x: 0, y: 0, w: 0, h: 0 };
+  var PILLAR_KEYS = ['p_slim', 'p_tall', 'p_twin', 'p_stack'];
+
+  function reset() {
+    plane = { x: clamp(W * 0.22, 120, 230), y: H / 2, vy: 0, rot: 0, spin: 0 };
+    pillars = []; smoke = []; confetti = [];
+    score = 0; speed = CFG.speed0; runT = 0; endT = 0; shake = 0; inv = 0; crashes = 0;
+    down = false; lastX = W + 160; smokeT = 0;
+    state = 'intro';
+  }
+
+  function spawnPillar() {
+    var prog = clamp(runT / CFG.playSeconds, 0, 1);
+    var gap = CFG.gap0 + (CFG.gap1 - CFG.gap0) * prog;
+    var prev = pillars.length ? pillars[pillars.length - 1].gapY : H / 2;
+    var lo = H * 0.30, hi = H * 0.70;
+    var gy = clamp(prev + rand(-1, 1) * (170 - 40 * prog), lo, hi);
+    var kt = PILLAR_KEYS[(Math.random() * PILLAR_KEYS.length) | 0];
+    var kb = PILLAR_KEYS[(Math.random() * PILLAR_KEYS.length) | 0];
+    var top = gy - gap / 2, bot = gy + gap / 2;
+    var ht = top + 80, hb = H - bot + 80;
+    function wFor(k, h) { var im = imgs[k]; return clamp(h / (im.height / im.width), 108, 168); }
+    pillars.push({
+      x: lastX, gapY: gy, top: top, bot: bot,
+      kt: kt, kb: kb, ht: ht, hb: hb,
+      wt: wFor(kt, ht), wb: wFor(kb, hb),
+      mt: Math.random() < 0.5, mb: Math.random() < 0.5, scored: false
+    });
+    lastX += CFG.spacing0 + (CFG.spacing1 - CFG.spacing0) * prog;
+  }
+
+  function startPlay() {
+    state = 'play';
+    plane.vy = -300;
+  }
+
+  function crash() {
+    if (state !== 'play' || inv > 0) return;
+    crashes++;
+    state = 'dying';
+    endT = 0; shake = 1;
+    plane.vy = -260; plane.spin = rand(3, 5) * (Math.random() < 0.5 ? -1 : 1);
+  }
+
+  function respawn() {
+    // clear pillars around the plane so it never respawns inside one
+    for (var i = pillars.length - 1; i >= 0; i--) {
+      if (pillars[i].x < plane.x + 260) pillars.splice(i, 1);
+    }
+    plane.y = H / 2; plane.vy = 0; plane.rot = 0; plane.spin = 0;
+    inv = CFG.respawnInvuln; down = false; shake = 0;
+    state = 'play';
+  }
+
+  function finish() {
+    state = 'end';window.mgPlayable.complete();
+    endT = 0;
+    for (var i = 0; i < 140; i++) {
+      confetti.push({
+        x: rand(0, cssW), y: rand(-cssH * 0.6, -10),
+        vx: rand(-60, 60), vy: rand(80, 260),
+        w: rand(6, 12) * u * 0.8, h: rand(4, 8) * u * 0.8,
+        r: rand(0, 6.28), vr: rand(-8, 8),
+        c: ['#ffd93b', '#ff5a4d', '#4cc3ff', '#6be04b', '#ff8de1', '#ffffff'][(Math.random() * 6) | 0],
+        ph: rand(0, 6.28)
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Update                                                              */
+  /* ------------------------------------------------------------------ */
+  function update(dt) {
+    T += dt;
+
+    if (state === 'intro') {
+      plane.y = H / 2 + Math.sin(T * 3) * 14;
+      plane.rot = Math.sin(T * 3) * 0.05;
+    }
+
+    if (state === 'play' || state === 'dying') {
+      var ay = CFG.gravity;
+      if (state === 'play' && down) ay = -CFG.thrust;
+      plane.vy = clamp(plane.vy + ay * dt, -CFG.maxUp, CFG.maxDown);
+      plane.y += plane.vy * dt;
+      if (state === 'play') {
+        plane.rot += (clamp(plane.vy / 700, -0.45, 0.6) - plane.rot) * Math.min(1, dt * 12);
+        if (plane.y < 30) { plane.y = 30; if (plane.vy < 0) plane.vy = 0; }
+      } else {
+        plane.rot += plane.spin * dt;
+      }
+    }
+
+    if (state === 'play') {
+      runT += dt;
+      if (inv > 0) inv -= dt;
+      speed = CFG.speed0 + (CFG.speed1 - CFG.speed0) * clamp(runT / CFG.playSeconds, 0, 1);
+      lastX -= speed * dt;   // spawn cursor scrolls with the world
+      while (lastX < W + 300) spawnPillar();
+
+      var px = plane.x, py = plane.y, hw = 34, hh = 15;
+      for (var i = pillars.length - 1; i >= 0; i--) {
+        var p = pillars[i];
+        p.x -= speed * dt;
+        var maxW = Math.max(p.wt, p.wb);
+        if (p.x + maxW / 2 < -40) { pillars.splice(i, 1); continue; }
+        if (!p.scored && p.x + maxW / 2 < px - hw) {
+          p.scored = true; score++;
+        }
+        // collisions (tight hit boxes, a little forgiving)
+        var tl = p.x - p.wt * 0.36, tr = p.x + p.wt * 0.36;
+        if (px + hw > tl && px - hw < tr && py - hh < p.top - 6) { crash(); }
+        var bl = p.x - p.wb * 0.36, br = p.x + p.wb * 0.36;
+        if (px + hw > bl && px - hw < br && py + hh > p.bot + 6) { crash(); }
+      }
+      if (plane.y > H - 24) { plane.y = H - 24; if (inv > 0) { plane.vy = 0; } else { crash(); } }
+
+      smokeT -= dt;
+      if (smokeT <= 0) {
+        smokeT = 0.04;
+        smoke.push({ x: plane.x - 52, y: plane.y + 8, r: rand(5, 8), life: 0.55, max: 0.55 });
+      }
+
+      if (runT >= CFG.playSeconds) { finish(); }
+    }
+
+    if (state === 'dying') {
+      endT += dt; runT += dt;
+      shake = Math.max(0, shake - dt * 2.2);
+      if (runT >= CFG.playSeconds) { finish(); }
+      else if (endT > 0.9) { respawn(); }
+    }
+
+    if (state === 'end') {
+      endT += dt;
+    }
+
+    // smoke
+    for (var k = smoke.length - 1; k >= 0; k--) {
+      var sm = smoke[k]; sm.life -= dt; sm.x -= (state === 'play' ? speed : 40) * dt; sm.r += dt * 14;
+      if (sm.life <= 0) smoke.splice(k, 1);
+    }
+    // confetti
+    for (var c = confetti.length - 1; c >= 0; c--) {
+      var f = confetti[c];
+      f.ph += dt * 4; f.x += (f.vx + Math.sin(f.ph) * 40) * dt; f.y += f.vy * dt; f.r += f.vr * dt;
+      if (f.y > cssH + 20) {
+        if (endT < 3.5) { f.y = rand(-60, -10); f.x = rand(0, cssW); } else { confetti.splice(c, 1); }
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Drawing                                                             */
+  /* ------------------------------------------------------------------ */
+  function drawBackground() {
+    var im = imgs.bg;
+    var sc = Math.max(W / im.width, H / im.height);
+    var dw = im.width * sc, dh = im.height * sc;
+    ctx.drawImage(im, (W - dw) / 2, (H - dh) * 0.6, dw, dh);
+  }
+
+  function drawPillars() {
+    for (var i = 0; i < pillars.length; i++) {
+      var p = pillars[i];
+      // bottom pillar (standing)
+      ctx.save();
+      ctx.translate(p.x, p.bot);
+      if (p.mb) ctx.scale(-1, 1);
+      ctx.drawImage(imgs[p.kb], -p.wb / 2, 0, p.wb, p.hb);
+      ctx.restore();
+      // top pillar (hanging, flipped vertically)
+      ctx.save();
+      ctx.translate(p.x, p.top);
+      ctx.scale(p.mt ? -1 : 1, -1);
+      ctx.drawImage(imgs[p.kt], -p.wt / 2, 0, p.wt, p.ht);
+      ctx.restore();
+    }
+  }
+
+  function drawSmoke() {
+    for (var i = 0; i < smoke.length; i++) {
+      var m = smoke[i], a = Math.max(0, m.life / m.max) * 0.5;
+      ctx.fillStyle = 'rgba(255,255,255,' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, 6.2832); ctx.fill();
+    }
+  }
+
+  function drawPlane() {
+    var im = (Math.floor(T / 0.08) % 2) ? imgs.plane1 : imgs.plane2;
+    var w = 118, h = w * im.height / im.width;
+    ctx.save();
+    if (inv > 0 && Math.floor(T * 12) % 2 === 0) ctx.globalAlpha = 0.35;
+    ctx.translate(plane.x, plane.y);
+    ctx.rotate(plane.rot);
+    ctx.drawImage(im, -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+
+  function strokeText(txt, x, y, size, fill, stroke, lw) {
+    ctx.font = 'bold ' + size + 'px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.lineWidth = lw; ctx.strokeStyle = stroke;
+    ctx.strokeText(txt, x, y);
+    ctx.fillStyle = fill; ctx.fillText(txt, x, y);
+  }
+
+  function drawButton(cx, cy, w, h, label, size, pulse) {
+    var sc = pulse ? 1 + 0.05 * Math.sin(T * 6) : 1;
+    ctx.save();
+    ctx.translate(cx, cy); ctx.scale(sc, sc);
+    ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 10 * u; ctx.shadowOffsetY = 4 * u;
+    var g = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+    g.addColorStop(0, '#7df05a'); g.addColorStop(1, '#2aa315');
+    rrect(ctx, -w / 2, -h / 2, w, h, h * 0.3); ctx.fillStyle = g; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.lineWidth = 3 * u; ctx.strokeStyle = '#fff'; ctx.stroke();
+    strokeText(label, 0, 1 * u, size, '#ffffff', '#1c6b0c', 4 * u);
+    ctx.restore();
+    ctaRect.x = cx - w / 2; ctaRect.y = cy - h / 2; ctaRect.w = w; ctaRect.h = h;
+  }
+
+  function drawUI() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (state !== 'end') {
+      // score
+      if (state !== 'intro') {
+        strokeText('Score: ' + score, cssW / 2, 34 * u, 26 * u, '#ffee1f', '#3b2a00', 5 * u);
+        var tb = clamp(runT / CFG.playSeconds, 0, 1);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, cssW, 5 * u);
+        ctx.fillStyle = '#ffd93b'; ctx.fillRect(0, 0, cssW * tb, 5 * u);
+      }
+      // small persistent CTA
+      var bw = 104 * u, bh = 34 * u;
+      drawButton(cssW - bw / 2 - 12 * u, bh / 2 + 12 * u, bw, bh, 'PLAY NOW', 15 * u, false);
+    }
+
+    if (state === 'intro') {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(0, 0, cssW, cssH);
+      strokeText('TAP & HOLD TO FLY UP', cssW / 2, cssH * 0.24, 28 * u, '#ffffff', '#3b2a00', 6 * u);
+      strokeText('Release to go down', cssW / 2, cssH * 0.24 + 34 * u, 17 * u, '#ffee1f', '#3b2a00', 4 * u);
+      // tap indicator
+      var r = (22 + 8 * Math.sin(T * 5)) * u, fx = cssW / 2, fy = cssH * 0.74;
+      ctx.beginPath(); ctx.arc(fx, fy, r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fill();
+      ctx.lineWidth = 3 * u; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(fx, fy, 11 * u, 0, 6.2832); ctx.fillStyle = '#fff'; ctx.fill();
+    }
+
+    if (state === 'end') {
+      var a = clamp(endT / 0.35, 0, 1);
+      ctx.fillStyle = 'rgba(10,5,0,' + (0.62 * a).toFixed(3) + ')'; ctx.fillRect(0, 0, cssW, cssH);
+
+      var ph = Math.min(cssH * 0.9, 360 * u), pw = Math.min(cssW * 0.92, ph * 1.55);
+      var px = cssW / 2 - pw / 2, py = cssH / 2 - ph / 2;
+      var pop = 1 - Math.pow(1 - clamp(endT / 0.45, 0, 1), 3);
+      ctx.save();
+      ctx.translate(cssW / 2, cssH / 2); ctx.scale(0.7 + 0.3 * pop, 0.7 + 0.3 * pop); ctx.globalAlpha = pop;
+      ctx.translate(-cssW / 2, -cssH / 2);
+
+      var g = ctx.createLinearGradient(0, py, 0, py + ph);
+      g.addColorStop(0, '#ffb347'); g.addColorStop(1, '#d9641f');
+      ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 24 * u; ctx.shadowOffsetY = 8 * u;
+      rrect(ctx, px, py, pw, ph, 26 * u); ctx.fillStyle = g; ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 4 * u; ctx.strokeStyle = '#fff3d6'; ctx.stroke();
+
+      strokeText(score >= 20 ? 'AMAZING!' : 'GREAT FLYING!', cssW / 2, py + ph * 0.15, ph * 0.12, '#ffee1f', '#5a2a00', ph * 0.026);
+
+      // plane
+      var im = imgs.plane1, pwid = ph * 0.34, phgt = pwid * im.height / im.width;
+      ctx.save();
+      ctx.translate(cssW / 2, py + ph * 0.40 + Math.sin(T * 3) * 4 * u); ctx.rotate(-0.08);
+      ctx.drawImage(im, -pwid / 2, -phgt / 2, pwid, phgt);
+      ctx.restore();
+
+      strokeText('Score: ' + score, cssW / 2, py + ph * 0.60, ph * 0.09, '#ffffff', '#5a2a00', ph * 0.02);
+      strokeText('Think you can fly even further?', cssW / 2, py + ph * 0.70, ph * 0.054, '#fff3d6', '#5a2a00', ph * 0.014);
+
+      drawButton(cssW / 2, py + ph * 0.86, Math.min(pw * 0.62, ph * 0.9), ph * 0.18, 'PLAY NOW', ph * 0.092, true);
+      ctx.restore();
+    }
+
+    // confetti on top of everything
+    for (var i = 0; i < confetti.length; i++) {
+      var f = confetti[i];
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.r);
+      ctx.fillStyle = f.c; ctx.fillRect(-f.w / 2, -f.h / 2, f.w, f.h); ctx.restore();
+    }
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    var sx = 0, sy = 0;
+    if (shake > 0) { sx = (Math.random() - 0.5) * 18 * shake; sy = (Math.random() - 0.5) * 18 * shake; }
+    ctx.setTransform(s, 0, 0, s, sx * s, sy * s);
+    drawBackground();
+    drawPillars();
+    drawSmoke();
+    drawPlane();
+    drawUI();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Input                                                               */
+  /* ------------------------------------------------------------------ */
+  function inCTA(x, y) {
+    var pad = 6 * u;
+    return x >= ctaRect.x - pad && x <= ctaRect.x + ctaRect.w + pad && y >= ctaRect.y - pad && y <= ctaRect.y + ctaRect.h + pad;
+  }
+  function pdown(e) {
+    if (e.cancelable) e.preventDefault();
+    var x = e.clientX, y = e.clientY;
+    if (inCTA(x, y)) { exitAd(); return; }
+    if (state === 'intro') startPlay();
+    if (state === 'play') down = true;
+  }
+  function pup(e) { if (e.cancelable) e.preventDefault(); down = false; }
+
+  if (window.PointerEvent) {
+    cv.addEventListener('pointerdown', pdown);
+    window.addEventListener('pointerup', pup);
+    window.addEventListener('pointercancel', pup);
+  } else {
+    cv.addEventListener('touchstart', function (e) { var t = e.changedTouches[0]; pdown({ clientX: t.clientX, clientY: t.clientY, cancelable: e.cancelable, preventDefault: function () { e.preventDefault(); } }); }, { passive: false });
+    window.addEventListener('touchend', pup, { passive: false });
+    cv.addEventListener('mousedown', pdown);
+    window.addEventListener('mouseup', pup);
+  }
+  window.addEventListener('keydown', function (e) {
+    if (e.code === 'Space' || e.code === 'ArrowUp') {
+      e.preventDefault();
+      if (state === 'intro') startPlay();
+      if (state === 'play') down = true;
+    }
+  });
+  window.addEventListener('keyup', function (e) { if (e.code === 'Space' || e.code === 'ArrowUp') down = false; });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ------------------------------------------------------------------ */
+  /* Boot                                                                */
+  /* ------------------------------------------------------------------ */
+  var keys = Object.keys(ASSETS), loaded = 0;
+  function boot() {
+    resize(); reset();
+    var last = performance.now();
+    function frame(now) {
+      var dt = Math.min(0.033, (now - last) / 1000); last = now;
+      update(dt); render();
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  keys.forEach(function (k) {
+    var im = new Image();
+    im.onload = im.onerror = function () { if (++loaded === keys.length) boot(); };
+    im.src = ASSETS[k].src;
+    imgs[k] = im;
+  });
+})();
+</script>
+</body>
+</html>

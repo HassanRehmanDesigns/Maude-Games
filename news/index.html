@@ -1,0 +1,3232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maude’s Games News | Game Updates</title>
+  <meta name="description" content="Get Maude’s Games news, game updates, and new release announcements. Browse studio updates and subscribe to our email newsletter.">
+  <link rel="canonical" href="https://maudesgames.com/news/">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://maudesgames.com/news/">
+  <meta property="og:title" content="Maude’s Games News | Game Updates">
+  <meta property="og:description" content="Get Maude’s Games news, game updates, and new release announcements. Browse studio updates and subscribe to our email newsletter.">
+  <meta property="og:site_name" content="Maude's Games">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Maude’s Games News | Game Updates">
+  <meta name="twitter:description" content="Get Maude’s Games news, game updates, and new release announcements. Browse studio updates and subscribe to our email newsletter.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href=" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ffae00'/%3E%3Cstop offset='100%25' stop-color='%23e08a00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='48' height='48' rx='10' fill='%2305070b' stroke='rgba(255,174,0,0.4)' stroke-width='1.5'/%3E%3Cpath d='M12 36 L12 12 L19 24 L24 14 L29 24 L36 12 L36 36' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+:root {
+      --ink: #05070b;
+      --ink-2: #090e17;
+      --panel: #111927;
+      --panel-2: #162235;
+      --card-bg: rgba(22, 34, 53, 0.6);
+      --card-hover: rgba(26, 41, 64, 0.85);
+      --gold: #ffae00;
+      --gold-2: #ffce64;
+      --gold-glow: rgba(255, 174, 0, 0.28);
+      --paper: #f4f7fb;
+      --muted: #aab5c5;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-gold: rgba(255, 174, 0, 0.35);
+      --max: 1200px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+      scroll-behavior: smooth;
+      background: var(--ink);
+      color-scheme: dark;
+    }
+
+@media (min-width: 769px) {
+html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--gold) #05070b;
+      }
+
+body {
+        scrollbar-width: thin;
+        scrollbar-color: var(--gold) #05070b;
+      }
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+        display: block !important;
+        width: 10px !important;
+        height: 10px !important;
+      }
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+        background: #05070b !important;
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #ffae00 0%, #e08a00 100%) !important;
+        border-radius: 6px !important;
+        border: 2px solid #05070b !important;
+        box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.4);
+        transition: background 0.2s ease, box-shadow 0.2s ease;
+      }
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #ffd276 0%, #ffae00 100%) !important;
+        box-shadow: 0 0 10px rgba(255, 174, 0, 0.6) !important;
+      }
+}
+
+@media (max-width: 768px) {
+html,
+body {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+}
+
+body {
+      color: var(--paper);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(44, 103, 160, 0.14), transparent 32rem),
+        radial-gradient(circle at 85% 25%, rgba(255, 174, 0, 0.08), transparent 28rem),
+        radial-gradient(circle at 50% 65%, rgba(157, 78, 221, 0.06), transparent 35rem),
+        var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+
+    }
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.shell {
+      width: min(calc(100% - 48px), var(--max));
+      margin-inline: auto;
+    }
+
+h1,
+h2,
+h3,
+h4 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      color: var(--paper);
+    }
+
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.2rem); margin-bottom: 14px; }
+
+h2 { font-size: clamp(1.9rem, 3.8vw, 2.6rem); margin-bottom: 14px; color: var(--gold-2); }
+
+h3 { font-size: 1.45rem; margin-bottom: 8px; }
+
+.eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+.eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(255, 174, 0, 0.4);
+    }
+
+.news-hero {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17, 25, 39, 0.4) 0%, rgba(5, 7, 11, 0.8) 100%);
+    }
+
+.news-hero p {
+      max-width: 680px;
+      color: #bac7d8;
+      font-size: 1.15rem;
+      line-height: 1.6;
+    }
+
+.news-content-wrap {
+      padding: 60px 0 100px;
+    }
+
+.news-layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+.newsletter-card {
+      background: linear-gradient(155deg, rgba(22, 34, 53, 0.95), rgba(9, 14, 23, 0.98));
+      border: 1px solid var(--line-gold);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 174, 0, 0.08);
+      position: relative;
+      overflow: visible;
+    }
+
+.newsletter-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), #ffce64, var(--gold));
+      border-radius: 20px 20px 0 0;
+    }
+
+.newsletter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 174, 0, 0.12);
+      border: 1px solid rgba(255, 174, 0, 0.35);
+      color: var(--gold-2);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+.newsletter-card h2 {
+      font-size: 2.1rem;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+.newsletter-card .intro-text {
+      color: #bac7d8;
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+.form-group {
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+.form-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+.form-label .req {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+.form-label .opt {
+      color: #718096;
+      font-size: 0.82rem;
+      font-weight: 400;
+    }
+
+.form-control {
+      width: 100%;
+      background: rgba(5, 7, 11, 0.8);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      transition: all 0.25s var(--ease);
+      outline: none;
+    }
+
+.form-control:focus {
+      border-color: var(--gold);
+      background: rgba(17, 25, 39, 0.95);
+      box-shadow: 0 0 16px rgba(255, 174, 0, 0.25);
+    }
+
+.form-control::placeholder {
+      color: #64748b;
+    }
+
+.sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+.custom-select-wrap {
+      position: relative;
+      width: 100%;
+      user-select: none;
+    }
+
+.custom-select-trigger {
+      width: 100%;
+      background: rgba(5, 7, 11, 0.85);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.25s var(--ease);
+      text-align: left;
+    }
+
+.custom-select-trigger:hover {
+      border-color: rgba(255, 174, 0, 0.5);
+      background: rgba(14, 22, 35, 0.9);
+    }
+
+.custom-select-wrap.open .custom-select-trigger,
+.custom-select-trigger:focus-visible {
+      border-color: var(--gold);
+      background: rgba(17, 25, 39, 0.95);
+      box-shadow: 0 0 18px rgba(255, 174, 0, 0.28);
+    }
+
+.custom-select-value {
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+.custom-select-arrow {
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.25s var(--ease);
+    }
+
+.custom-select-wrap.open .custom-select-arrow {
+      transform: rotate(180deg);
+    }
+
+.custom-select-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: linear-gradient(155deg, #111927, #090e17);
+      border: 1px solid rgba(255, 174, 0, 0.4);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 24px rgba(255, 174, 0, 0.15);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all 0.25s var(--ease);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+.custom-select-wrap.open .custom-select-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+.custom-select-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+      outline: none;
+    }
+
+.custom-select-option:hover,
+.custom-select-option:focus-visible {
+      background: rgba(255, 174, 0, 0.12);
+      color: var(--gold-2);
+      transform: translateX(4px);
+    }
+
+.custom-select-option.selected {
+      background: rgba(255, 174, 0, 0.18);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+.custom-select-option .option-check {
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.2s var(--ease);
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+.custom-select-option.selected .option-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+.consent-group {
+      margin: 22px 0 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+.consent-checkbox {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--gold);
+      margin-top: 3px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+.consent-label {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      cursor: pointer;
+      user-select: none;
+    }
+
+.privacy-notice-text {
+      font-size: 0.84rem;
+      color: #8da2bb;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+.privacy-notice-text a {
+      color: var(--gold);
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+
+.privacy-notice-text a:hover {
+      color: #fff;
+    }
+
+.btn-submit {
+      width: 100%;
+      padding: 16px 28px;
+      background: linear-gradient(135deg, var(--gold), #e08a00);
+      color: #05070b;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.25s var(--ease);
+      box-shadow: 0 10px 24px rgba(255, 174, 0, 0.35);
+    }
+
+.btn-submit:hover {
+      background: linear-gradient(135deg, #ffc038, #ffae00);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(255, 174, 0, 0.45);
+    }
+
+.btn-submit:active {
+      transform: translateY(0);
+    }
+
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+.btn-submit.is-loading {
+      pointer-events: none;
+      opacity: 0.9;
+      transform: none;
+    }
+
+.btn-submit.is-loading svg { display: none; }
+
+.btn-submit.is-loading::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(5, 7, 11, 0.3);
+      border-top-color: #05070b;
+      border-radius: 50%;
+      animation: btn-spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+.form-alert {
+      padding: 16px 20px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      margin-top: 18px;
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+.form-alert.show {
+      display: flex;
+    }
+
+.alert-success {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+.alert-confirmed {
+      background: rgba(255, 174, 0, 0.12);
+      border: 1px solid rgba(255, 174, 0, 0.45);
+      color: var(--gold-2);
+    }
+
+.alert-error {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+.alert-info {
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.40);
+      color: #7dd3fc;
+    }
+
+.news-articles-card {
+      background: linear-gradient(155deg, rgba(22, 34, 53, 0.65), rgba(9, 14, 23, 0.85));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+.news-articles-card h2 {
+      font-size: 2.1rem;
+      margin-bottom: 24px;
+    }
+
+.empty-state-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed rgba(255, 174, 0, 0.35);
+      border-radius: 16px;
+      padding: 48px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+.empty-state-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 174, 0, 0.1);
+      border: 1px solid rgba(255, 174, 0, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+    }
+
+.empty-state-headline {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--paper);
+    }
+
+.empty-state-text {
+      color: #bac7d8;
+      font-size: 1.05rem;
+      max-width: 440px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+.categories-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+.category-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+.btn-back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(17, 25, 39, 0.92);
+      border: 1px solid rgba(255, 174, 0, 0.45);
+      color: var(--gold-2);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(255, 174, 0, 0.2);
+      cursor: pointer;
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(16px);
+      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+.btn-back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+.btn-back-to-top:hover {
+      background: var(--gold);
+      color: #05070b;
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(255, 174, 0, 0.45);
+    }
+
+@media (max-width: 900px) {
+.news-layout-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+.newsletter-card,
+.news-articles-card {
+        padding: 30px 22px;
+      }
+}
+
+@keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+.cookie-btn {
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-family: inherit;
+    }
+
+.cookie-btn-primary {
+      background: var(--gold);
+      color: #000;
+    }
+
+.cookie-btn-primary:hover {
+      background: #e69d00;
+      transform: translateY(-1px);
+    }
+
+.cookie-btn-optout {
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+.cookie-btn-optout:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+.cookie-btn-opted {
+      background: rgba(255, 77, 77, 0.15);
+      border-color: rgba(255, 77, 77, 0.4);
+      color: #ff8080;
+    }
+
+.modal-policy-links-card {
+      margin: 16px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+.modal-policy-link-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #e5ebf5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+.modal-policy-link-btn:hover {
+      border-color: var(--gold);
+      background: rgba(255, 174, 0, 0.06);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+.modal-policy-link-btn svg {
+      opacity: 0.6;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+.modal-policy-link-btn:hover svg {
+      opacity: 1;
+      transform: translateX(3px);
+      stroke: var(--gold);
+    }
+
+.dev-info-box {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+.dev-info-box strong {
+      color: #fff;
+    }
+
+body.modal-open {
+      overflow: hidden;
+    }
+
+button.footer-policy-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+button.footer-policy-link:hover {
+      color: var(--gold);
+    }
+
+@media (max-width: 600px) {
+.modal-policy-links-card {
+        grid-template-columns: 1fr;
+      }
+}
+
+a[href^="tel:"] {
+      white-space: nowrap;
+    }
+
+@media (max-width: 768px) {
+.newsletter-card .btn-submit {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        font-style: normal;
+        line-height: 1.6;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+}
+/* BEGIN SHARED SITE CHROME */
+#header,
+#mg-site-footer,
+#mg-privacy-modal {
+
+      --ink: #05070b;
+      --ink-2: #090e17;
+      --panel: #111927;
+      --panel-2: #162235;
+      --gold: #ffae00;
+      --gold-2: #ffce64;
+      --gold-glow: rgba(255, 174, 0, 0.28);
+      --cyan: #00d2ff;
+      --cyan-glow: rgba(0, 210, 255, 0.25);
+      --purple: #9d4edd;
+      --red: #ff3366;
+      --paper: #f4f7fb;
+      --muted: #aab5c5;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-gold: rgba(255, 174, 0, 0.35);
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+      --shadow-hover: 0 30px 80px rgba(0, 0, 0, 0.7);
+      --max: 1240px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    
+  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --site-header-height: 84px;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  color: var(--paper);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#header :where(div,
+nav,
+a,
+button,
+span,
+em,
+p,
+img),
+#mg-site-footer :where(div,
+nav,
+a,
+button,
+span,
+em,
+p,
+img),
+#mg-privacy-modal :where(div,
+nav,
+a,
+button,
+span,
+em,
+p,
+img) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  color: inherit;
+  text-decoration: none;
+  white-space: inherit;
+}
+
+#header img,
+#mg-site-footer img { display: block; max-width: 100%; height: auto; }
+
+#header :focus-visible,
+#mg-site-footer :focus-visible,
+#mg-privacy-modal :focus-visible {
+  outline: 3px solid var(--gold-2);
+  outline-offset: 4px;
+}
+
+#header > .shell,
+#mg-site-footer > .shell {
+      width: min(calc(100% - 48px), var(--max));
+      margin-inline: auto;
+    }
+
+#header {
+      position: fixed;
+      z-index: 1000;
+      inset: 0 0 auto;
+      background: linear-gradient(to bottom, rgba(5, 7, 11, 0.96), rgba(5, 7, 11, 0.8), transparent);
+      transition: background 0.3s var(--ease), box-shadow 0.3s var(--ease);
+    }
+
+#header.scrolled {
+      background: rgba(5, 7, 11, 0.96);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 1px 0 var(--line);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+#header .nav {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+#header .brand,
+#mg-site-footer .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 900;
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--paper);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+#header .brand span,
+#mg-site-footer .brand span {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+#header .brand img,
+#mg-site-footer .brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 174, 0, 0.25);
+      transition: transform 0.3s var(--ease), border-color 0.3s ease;
+      flex-shrink: 0;
+    }
+
+#header .brand:hover img,
+#mg-site-footer .brand:hover img {
+      transform: scale(1.06) rotate(-2deg);
+      border-color: var(--gold);
+    }
+
+#header .brand em,
+#mg-site-footer .brand em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+#header .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 1.9vw, 28px);
+    }
+
+#header .nav-links a.nav-link {
+      text-decoration: none;
+      color: #cfd8e5;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.25s var(--ease);
+    }
+
+#header .nav-links a.nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: width 0.25s var(--ease);
+    }
+
+#header .nav-links a.nav-link:hover {
+      color: var(--gold);
+    }
+
+#header .nav-links a.nav-link:hover::after {
+      width: 100%;
+    }
+
+#header .nav-cta {
+      padding: 10px 22px;
+      border: 1px solid rgba(255, 174, 0, 0.6);
+      border-radius: 999px;
+      color: var(--gold-2) !important;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255, 174, 0, 0.08);
+      transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+
+#header .nav-cta:hover {
+      background: rgba(255, 174, 0, 0.2);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 174, 0, 0.25);
+    }
+
+#header .mobile-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 1001;
+    }
+
+#header .hamburger-bar {
+      display: block;
+      width: 26px;
+      height: 2.5px;
+      background-color: var(--paper);
+      border-radius: 3px;
+      transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+    }
+
+#header .mobile-toggle.active .hamburger-bar:nth-child(1) {
+      transform: translateY(8.5px) rotate(45deg);
+      background-color: var(--gold);
+    }
+
+#header .mobile-toggle.active .hamburger-bar:nth-child(2) {
+      opacity: 0;
+    }
+
+#header .mobile-toggle.active .hamburger-bar:nth-child(3) {
+      transform: translateY(-8.5px) rotate(-45deg);
+      background-color: var(--gold);
+    }
+
+#mg-site-footer {
+      padding: 60px 0 40px;
+      background: #030508;
+      border-top: 1px solid var(--line);
+    }
+
+#mg-site-footer .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+    }
+
+#mg-site-footer .socials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+#mg-site-footer .socials a {
+      padding: 9px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: #c4cedb;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.25s var(--ease);
+    }
+
+#mg-site-footer .soc-icon {
+      flex-shrink: 0;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+#mg-site-footer .socials a:hover {
+      color: var(--gold-2);
+      border-color: rgba(255, 174, 0, 0.6);
+      background: rgba(255, 174, 0, 0.08);
+      transform: translateY(-2px);
+    }
+
+#mg-site-footer .socials a:hover .soc-icon {
+      opacity: 1;
+    }
+
+#mg-site-footer .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-top: 26px;
+      color: #778397;
+      font-size: 0.86rem;
+    }
+
+#mg-site-footer .footer-email {
+      color: #aeb8c7;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+#mg-site-footer .footer-email:hover {
+      color: var(--gold);
+    }
+
+@media (max-width: 1024px) {
+#header > .shell,
+#mg-site-footer > .shell {
+        width: min(calc(100% - 36px), var(--max));
+      }
+
+#header .nav {
+        min-height: 76px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+
+#header .brand,
+#mg-site-footer .brand {
+        font-size: 1.35rem;
+        gap: 10px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+#header .brand img,
+#mg-site-footer .brand img {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+      }
+
+#header .brand span,
+#mg-site-footer .brand span {
+        white-space: nowrap;
+        display: inline-block;
+      }
+
+#header .mobile-toggle {
+        display: flex;
+        flex-shrink: 0;
+      }
+
+#header .nav-links {
+        position: fixed;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: rgba(5, 7, 11, 0.98);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        padding: 28px 24px;
+        gap: 18px;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.35s var(--ease), opacity 0.35s ease;
+      }
+
+#header .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+#header .nav-links a.nav-link {
+        font-size: 1.15rem;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+      }
+
+#header .nav-cta {
+        width: 100%;
+        text-align: center;
+        padding: 14px 20px;
+        font-size: 1.05rem !important;
+      }
+
+#mg-site-footer .footer-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+
+#mg-site-footer .socials {
+        justify-content: flex-start;
+        width: 100%;
+      }
+}
+
+@media (max-width: 768px) {
+#header > .shell,
+#mg-site-footer > .shell {
+        width: min(calc(100% - 32px), var(--max));
+      }
+
+#header .nav {
+        min-height: 72px;
+      }
+
+#header .brand img,
+#mg-site-footer .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+#header .brand,
+#mg-site-footer .brand {
+        font-size: 1.2rem;
+      }
+
+#header .nav-links {
+        top: 72px;
+      }
+
+#mg-site-footer .footer-main {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+#mg-site-footer .footer-meta {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding-top: 24px;
+      }
+
+#mg-site-footer .footer-meta > div {
+        text-align: center;
+        width: 100%;
+      }
+
+#mg-site-footer .footer-meta .footer-email {
+        text-align: center;
+      }
+
+#mg-site-footer .socials {
+        justify-content: flex-start;
+      }
+}
+
+#mg-privacy-modal .cookie-btn {
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s var(--ease);
+      font-family: inherit;
+    }
+
+#mg-privacy-modal .cookie-btn-primary {
+      background: var(--gold);
+      color: #05070b;
+      font-weight: 700;
+    }
+
+#mg-privacy-modal .cookie-btn-primary:hover {
+      background: var(--gold-2);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px var(--gold-glow);
+    }
+
+#mg-privacy-modal .cookie-btn-optout {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--line);
+      color: var(--paper);
+    }
+
+#mg-privacy-modal .cookie-btn-optout:hover {
+      background: rgba(255, 51, 102, 0.15);
+      border-color: var(--red);
+      color: #ff99b3;
+    }
+
+#mg-privacy-modal .cookie-btn-link {
+      background: transparent;
+      color: var(--muted);
+      text-decoration: underline;
+      padding: 4px 8px;
+      font-size: 0.82rem;
+    }
+
+#mg-privacy-modal .cookie-btn-link:hover {
+      color: var(--gold);
+    }
+
+@media (max-width: 768px) {
+#mg-privacy-modal .cookie-btn {
+        width: 100% !important;
+        padding: 9px 8px !important;
+        font-size: 0.8rem !important;
+        text-align: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+      }
+
+#mg-privacy-modal .cookie-btn-link {
+        grid-column: 1 / -1 !important;
+        text-align: center !important;
+        font-size: 0.76rem !important;
+        padding: 2px 0 !important;
+        margin-top: -2px !important;
+      }
+
+#mg-privacy-modal {
+        padding: 12px !important;
+      }
+
+#mg-privacy-modal .privacy-modal-dialog {
+        border-radius: 14px !important;
+        max-height: 90vh !important;
+      }
+
+#mg-privacy-modal .privacy-modal-header {
+        padding: 16px 18px !important;
+      }
+
+#mg-privacy-modal .privacy-modal-header h3 {
+        font-size: 1.3rem !important;
+      }
+
+#mg-privacy-modal .privacy-modal-body {
+        padding: 16px 18px !important;
+        font-size: 0.86rem !important;
+        gap: 14px !important;
+      }
+
+#mg-privacy-modal .privacy-modal-footer {
+        padding: 14px 18px !important;
+      }
+}
+
+#mg-privacy-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 2147483645;
+      display: none !important;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease);
+    }
+
+#mg-privacy-modal.open {
+      display: grid !important;
+      opacity: 1;
+      pointer-events: all;
+    }
+
+#mg-privacy-modal .privacy-modal-dialog {
+      background: #0d1522;
+      border: 1px solid var(--line-gold);
+      border-radius: 18px;
+      width: min(100%, 780px);
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.3s var(--ease);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+#mg-privacy-modal .privacy-modal-dialog::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+#mg-privacy-modal.open .privacy-modal-dialog {
+      transform: scale(1);
+    }
+
+#mg-privacy-modal .privacy-modal-header {
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #090e17;
+    }
+
+#mg-privacy-modal .privacy-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+#mg-privacy-modal .privacy-modal-header h3,
+#mg-privacy-modal .privacy-modal-title {
+      font-size: 1.5rem;
+      color: var(--gold-2);
+      font-weight: 800;
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+#mg-privacy-modal .privacy-modal-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+#mg-privacy-modal .privacy-modal-close:hover {
+      background: rgba(255, 51, 102, 0.3);
+      color: #ff99b3;
+    }
+
+#mg-privacy-modal .modal-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+#mg-privacy-modal .modal-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+#mg-privacy-modal .modal-tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+#mg-privacy-modal .modal-tab-btn:hover {
+      color: var(--paper);
+      border-color: rgba(255, 174, 0, 0.4);
+    }
+
+#mg-privacy-modal .modal-tab-btn.active {
+      background: var(--gold);
+      color: #05070b;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+#mg-privacy-modal .privacy-modal-body {
+      padding: 24px 28px;
+      overflow-y: auto;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none;
+      font-size: 0.92rem;
+      color: #bac7d8;
+      line-height: 1.65;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+
+    }
+
+#mg-privacy-modal .privacy-modal-body::-webkit-scrollbar {
+      display: none !important; 
+      width: 0 !important;
+      height: 0 !important;
+    }
+
+#mg-privacy-modal .policy-tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+#mg-privacy-modal .policy-tab-panel.active {
+      display: flex;
+    }
+
+#mg-privacy-modal .policy-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: rgba(255, 174, 0, 0.12);
+      border: 1px solid rgba(255, 174, 0, 0.3);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--gold-2);
+      font-weight: 600;
+      margin-bottom: 8px;
+      width: fit-content;
+    }
+
+#mg-privacy-modal .policy-section-title {
+      color: var(--paper);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 14px 0 6px 0;
+      font-family: "Barlow Condensed", sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+#mg-privacy-modal .modal-policy-links-card {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px 0;
+    }
+
+#mg-privacy-modal .modal-policy-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(255, 174, 0, 0.06);
+      border: 1px solid rgba(255, 174, 0, 0.28);
+      border-radius: 8px;
+      color: var(--gold-2);
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+#mg-privacy-modal .modal-policy-link-btn:hover {
+      background: rgba(255, 174, 0, 0.16);
+      border-color: var(--gold);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+#mg-privacy-modal .dev-info-box {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      display: grid;
+      gap: 4px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+
+#mg-privacy-modal .dev-info-box a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+#mg-privacy-modal .dev-info-box a:hover {
+      color: var(--gold);
+    }
+
+#mg-privacy-modal .dev-info-box strong {
+      color: var(--gold-2);
+    }
+
+#mg-privacy-modal .privacy-status-box {
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: rgba(255, 174, 0, 0.08);
+      border: 1px solid rgba(255, 174, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+#mg-privacy-modal .privacy-status-box.opted-out {
+      background: rgba(255, 51, 102, 0.08);
+      border-color: rgba(255, 51, 102, 0.3);
+    }
+
+#mg-privacy-modal .privacy-status-title {
+      font-weight: 700;
+      color: var(--paper);
+      font-size: 0.95rem;
+    }
+
+#mg-privacy-modal .privacy-status-val {
+      font-size: 0.85rem;
+      color: var(--gold-2);
+    }
+
+#mg-privacy-modal .privacy-status-box.opted-out .privacy-status-val {
+      color: #ff99b3;
+    }
+
+#mg-privacy-modal .privacy-modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #090e17;
+    }
+
+#mg-privacy-modal .privacy-footer-contact {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+#mg-privacy-modal .privacy-footer-contact a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+#mg-privacy-modal .privacy-footer-contact a:hover,
+#mg-privacy-modal .privacy-footer-contact a:focus {
+      text-decoration: none;
+    }
+
+#mg-site-footer .footer-policy-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #778397;
+      margin-top: 10px;
+    }
+
+#mg-site-footer .footer-policy-link {
+      display: inline-block;
+      background: none;
+      border: none;
+      color: #aeb8c7;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+
+#mg-site-footer #btn-footer-privacy-choices,
+#mg-site-footer #btn-footer-privacy-choices:hover,
+#mg-site-footer #btn-footer-privacy-choices:focus {
+      text-decoration: none;
+    }
+
+#mg-site-footer .footer-policy-link:hover {
+      color: var(--gold);
+          text-decoration: none;
+    }
+
+#mg-site-footer .footer-sep {
+      opacity: 0.4;
+    }
+
+#mg-site-footer .footer-info-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      padding: 34px 0 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+#mg-site-footer .footer-brand-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+#mg-site-footer .footer-tagline {
+      color: #94a3b8;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+#mg-site-footer .footer-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+#mg-site-footer .footer-nav-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+#mg-site-footer .footer-nav-link:hover {
+      color: var(--gold);
+    }
+
+#mg-site-footer .footer-col-contact {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 174, 0, 0.25);
+      border-radius: 12px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+#mg-site-footer .footer-contact-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+#mg-site-footer .footer-contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+
+#mg-site-footer .footer-contact-label {
+      color: #94a3b8;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+#mg-site-footer .footer-contact-val {
+      color: #e2e8f0;
+    }
+
+#mg-site-footer .footer-contact-link {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+      word-break: break-word;
+    }
+
+#mg-site-footer .footer-contact-link:hover {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+@media (max-width: 860px) {
+#mg-site-footer .footer-info-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding: 26px 0 20px 0;
+      }
+}
+
+@media (max-width: 1024px) {
+#header .nav-links a.nav-link,
+#header .nav-links a.nav-link:hover,
+#header .nav-links a.nav-link:focus,
+#header .nav-links a.nav-link:active {
+        text-decoration: none;
+      }
+
+#header .nav-links a.nav-link::after {
+        content: none;
+        display: none;
+      }
+}
+
+#header {
+  position: fixed !important;
+  inset: 0 0 auto !important;
+  width: 100%;
+  height: var(--site-header-height);
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#header > .shell,
+#mg-site-footer > .shell { max-width: none; padding: 0; }
+
+#header .nav { margin: 0; padding: 0; height: var(--site-header-height); }
+
+#mg-site-footer { width: 100%; max-width: none; position: relative; }
+
+#mg-site-footer .footer-contact-link { white-space: inherit; }
+
+.site-header-spacer { display: block; height: 84px; margin: 0; padding: 0; border: 0; }
+
+@media (max-width: 1024px) {
+#header { --site-header-height: 76px; }
+
+.site-header-spacer { height: 76px; }
+}
+
+@media (max-width: 768px) {
+#header { --site-header-height: 72px; }
+
+.site-header-spacer { height: 72px; }
+}
+
+#mg-privacy-modal { visibility: hidden; }
+
+#mg-privacy-modal.open { visibility: visible; }
+
+#mg-privacy-modal .privacy-modal-dialog { min-height: 0; }
+
+#mg-privacy-modal .privacy-modal-body { min-height: 0; }
+
+#mg-privacy-modal .policy-doc { margin: 0; padding: 0; }
+
+#mg-privacy-modal .policy-doc > .policy-section-title:first-child { margin-top: 0; }
+
+#mg-privacy-modal .policy-doc p { margin: 0 0 14px; }
+
+#mg-privacy-modal .policy-doc > .dev-info-box:last-child { margin-bottom: 0; }
+
+#mg-privacy-modal .policy-doc strong { color: var(--gold-2); font-weight: 700; }
+
+#mg-privacy-modal .dev-info-box a { color: inherit; text-decoration: none; }
+
+#mg-privacy-modal .dev-info-box a:hover { color: var(--gold); }
+#header .mobile-toggle { font-family: Arial; font-size: 13.3333px; line-height: normal; color: #fff; }
+#mg-site-footer #btn-footer-privacy-choices { line-height: normal; }
+#mg-site-footer a[href^="tel:"] { white-space: nowrap; }
+
+/* Keep long menus and modal content reachable on short mobile screens. */
+@media (max-width: 1024px) {
+  #header .nav-links {
+    max-height: calc(100dvh - var(--site-header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+body.modal-open { overflow: hidden !important; }
+
+/* Keep theme link styles from adding underlines to footer policy links. */
+#mg-site-footer .footer-policy-link,
+#mg-site-footer .footer-policy-link:visited,
+#mg-site-footer .footer-policy-link:hover,
+#mg-site-footer .footer-policy-link:focus,
+#mg-site-footer .footer-policy-link:active {
+  text-decoration: none !important;
+}
+
+/* Stack the privacy status and action instead of squeezing them into one row. */
+@media (max-width: 768px) {
+  #mg-privacy-modal .privacy-status-box {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+  #mg-privacy-modal .privacy-status-box > div {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #mg-privacy-modal .privacy-status-title,
+  #mg-privacy-modal .privacy-status-val {
+    white-space: normal;
+    line-height: 1.5;
+  }
+  #mg-privacy-modal .privacy-status-box > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+  }
+  #mg-privacy-modal .modal-policy-links-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #mg-privacy-modal .privacy-modal-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  #mg-privacy-modal .privacy-footer-contact {
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* END SHARED SITE CHROME */
+
+    /* Blog Article Layout */
+    .article-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
+    }
+    .article-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      margin-bottom: 24px;
+    }
+    .article-back-link:hover {
+      text-decoration: underline;
+    }
+    .article-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .article-cat-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 174, 0, 0.14);
+      border: 1px solid rgba(255, 174, 0, 0.35);
+      color: var(--gold-2);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .article-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.06;
+      color: #fff;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .article-subtitle {
+      font-size: 1.18rem;
+      color: var(--gold-2);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .article-byline {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 32px;
+    }
+    .article-body {
+      color: #d6e0ec;
+      font-size: 1.04rem;
+      line-height: 1.78;
+    }
+    .article-body p {
+      margin-bottom: 18px;
+    }
+    .article-body h2 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.9rem;
+      color: #fff;
+      text-transform: uppercase;
+      margin: 40px 0 14px;
+      letter-spacing: 0.02em;
+    }
+    .article-body h3 {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.55rem;
+      color: var(--gold-2);
+      text-transform: uppercase;
+      margin: 34px 0 12px;
+      letter-spacing: 0.02em;
+    }
+    .article-body a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .article-img-figure {
+      margin: 26px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #090e17;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .article-img-figure img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+    .article-references {
+      margin-top: 40px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: rgba(17, 25, 39, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+      color: #94a3b8;
+    }
+    .article-references h3 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: #fff;
+    }
+    .news-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+      margin-top: 28px;
+      text-align: left;
+    }
+    .news-article-card {
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(155deg, rgba(22, 34, 53, 0.92), rgba(9, 14, 23, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .news-article-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 174, 0, 0.45);
+    }
+    .news-card-img-wrap {
+      aspect-ratio: 16 / 9;
+      background: #070b12;
+      overflow: hidden;
+    }
+    .news-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .news-card-body {
+      padding: 22px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .news-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .news-card-title {
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.65rem;
+      color: #fff;
+      text-transform: uppercase;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .news-card-excerpt {
+      color: #b8c4d4;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+    .news-read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 174, 0, 0.14);
+      border: 1px solid rgba(255, 174, 0, 0.45);
+      color: var(--gold-2);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .news-read-btn:hover {
+      background: var(--gold);
+      color: #05070b;
+    }
+
+  
+    .news-articles-card .news-cards-grid { grid-template-columns: minmax(0, 1fr); }
+    .news-article-card { min-width: 0; }
+    .news-card-meta { flex-wrap: wrap; }
+    .news-more-blogs { margin-top: 24px; }
+    .news-more-blogs .news-read-btn { justify-content: center; gap: 10px; text-decoration: none; }
+    @media (max-width: 768px) {
+      .news-more-blogs .news-read-btn { width: 100%; }
+      .news-read-btn { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.95rem; font-weight: 700; }
+    }
+
+    /* Keep the newsletter and latest-blog panels level on desktop. */
+    @media (min-width: 901px) {
+      .news-layout-grid { align-items: stretch; }
+      .news-articles-card { display: flex; flex-direction: column; }
+      .news-articles-card .news-more-blogs { margin-top: auto; padding-top: 24px; }
+    }
+
+    .news-articles-card a.news-article-card { color: inherit; text-decoration: none; }
+    .news-articles-card a.news-article-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .news-articles-card .news-card-excerpt {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      overflow: hidden;
+      flex: none;
+    }
+
+    @media (min-width: 901px) {
+      .newsletter-card { display: flex; flex-direction: column; padding-bottom: 24px; }
+      .newsletter-card > [data-type="signupform"],
+      .newsletter-card #customForm,
+      .newsletter-card [name="SIGNUP_BODY"],
+      .newsletter-card [name="SIGNUP_BODY"] > div,
+      .newsletter-card #zcampaignOptinForm {
+        display: flex; flex-direction: column; flex: 1; min-width: 0;
+      }
+      .newsletter-card .btn-submit { margin-top: auto; }
+      .newsletter-card .privacy-notice-text { margin-bottom: 28px; }
+    }
+
+    .newsletter-card .newsletter-badge {
+      align-self: flex-start;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    /* Give the mobile newsletter and article more usable width. */
+    @media (max-width: 768px) {
+      .news-content-wrap > .shell {
+        width: calc(100% - 24px);
+        max-width: none;
+        padding-left: 0;
+        padding-right: 0;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .news-layout-grid { min-width: 0; }
+      .newsletter-card, .news-articles-card {
+        min-width: 0;
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .news-articles-card .news-card-body {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="header" data-site-header="true">
+      <div class="shell">
+        <nav class="nav" aria-label="Main Navigation">
+          <a class="brand" href="https://maudesgames.com/" aria-label="Maude’s Games home">
+            <img src="https://maudesgames.com/wp-content/uploads/2026/12/mg-logo-compressed.webp" alt="Maude's Games Studio Logo" width="50" height="50">
+            <span>Maude’s <em>Games</em></span>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <div class="nav-links" id="nav-links">
+            <a href="https://maudesgames.com/#games" class="nav-link">Games</a>
+            <a href="https://maudesgames.com/#office-odyssey" class="nav-link">Office Odyssey</a>
+            <a href="https://maudesgames.com/#about" class="nav-link">About</a>
+            <a href="https://maudesgames.com/news/" class="nav-link">News</a>
+            <a href="https://maudesgames.com/privacy-policy/" class="nav-link">Privacy</a>
+            <a href="https://maudesgames.com/blog/" class="nav-link">Blog</a>
+            <a href="https://maudesgames.com/#contact" class="nav-link">Contact</a>
+            <a class="nav-cta" href="https://play.google.com/store/apps/developer?id=Maude%27s+Games&amp;hl=en_US" target="_blank" rel="noopener">Google Play</a>
+          </div>
+
+          <!-- Mobile Menu Toggle -->
+          <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="nav-links">
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+<div class="site-header-spacer" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <section class="news-hero">
+    <div class="shell">
+      <span class="eyebrow">Studio Dispatch</span>
+      <h1>News</h1>
+      <p>
+        Keep up with Maude’s Games. Get game updates, studio news, and a look at what we’re working on next.
+      </p>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="news-content-wrap">
+    <div class="shell">
+      <div class="news-layout-grid">
+
+        <!-- 1. NEWSLETTER SIGNUP PANEL -->
+        <section class="newsletter-card" aria-labelledby="newsletter-heading">
+          <div class="newsletter-badge">Official Dispatch</div>
+          <h2 id="newsletter-heading">Join the Maude’s Games Newsletter</h2>
+          <p class="intro-text">
+            Subscribe for new game announcements, updates to the games you play, and occasional behind-the-scenes news.
+          </p>
+
+          <div id="sf3z78afb2f18d717dce851966988df10fe3b734a98b9f5b6818ed3632eb500f501e" data-type="signupform">
+            <div id="customForm">
+              <div name="SIGNUP_BODY">
+                <div>
+                  <form method="POST" id="zcampaignOptinForm" action="https://zgnp-zngp.maillist-manage.com/weboptin.zc" target="_zcSignup" novalidate>
+                    <div id="errorMsgDiv" class="form-alert alert-error" role="alert" style="display:none">Please check the highlighted field(s) and try again.</div>
+
+                    <div class="form-group">
+                      <label for="EMBED_FORM_EMAIL_LABEL" class="form-label">Email address <span class="req">*</span></label>
+                      <input type="text" class="form-control" placeholder="you@example.com" changeitem="SIGNUP_FORM_FIELD" name="CONTACT_EMAIL" id="EMBED_FORM_EMAIL_LABEL" autocomplete="email">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="FIRSTNAME" class="form-label">First name <span class="opt">(Optional)</span></label>
+                      <input type="text" class="form-control" placeholder="Your first name" changeitem="SIGNUP_FORM_FIELD" name="FIRSTNAME" id="FIRSTNAME" autocomplete="given-name">
+                    </div>
+
+                    <!-- Consent (checked by our script before Zoho's script submits) -->
+                    <div class="consent-group">
+                      <input type="checkbox" id="news-consent" class="consent-checkbox">
+                      <label for="news-consent" class="consent-label">
+                        I want to receive Maude’s Games news and game updates by email. I can unsubscribe at any time.
+                      </label>
+                    </div>
+
+                    <div class="privacy-notice-text">
+                      Read our <a href="https://maudesgames.com/privacy-policy/website/" target="_blank" rel="noopener">Website Privacy Policy</a> to learn how we handle your information.
+                    </div>
+
+                    <button type="button" class="btn-submit" name="SIGNUP_SUBMIT_BUTTON" id="zcWebOptin">
+                      <span>Join the Newsletter</span>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+
+                    <div class="form-alert alert-confirmed" id="alert-confirmed-success" role="alert">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+                      <span>You’re subscribed! Watch your inbox for Maude’s Games news and game updates.</span>
+                    </div>
+                    <div class="form-alert alert-info" id="alert-info-note" role="status">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                      <span></span>
+                    </div>
+                    <div class="form-alert alert-error" id="alert-form-error" role="alert">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                      <span>Please tick the box to agree to receive our emails.</span>
+                    </div>
+
+                    <!-- Zoho Campaigns hidden fields (copied from Zoho's official embed code) -->
+                    <input type="hidden" id="fieldBorder" value="">
+                    <input type="hidden" id="submitType" name="submitType" value="optinCustomView">
+                    <input type="hidden" id="emailReportId" name="emailReportId" value="">
+                    <input type="hidden" id="formType" name="formType" value="QuickForm">
+                    <input type="hidden" name="zx" id="cmpZuid" value="13814414f">
+                    <input type="hidden" name="zcvers" value="3.0">
+                    <input type="hidden" name="oldListIds" id="allCheckedListIds" value="">
+                    <input type="hidden" id="mode" name="mode" value="OptinCreateView">
+                    <input type="hidden" id="zcld" name="zcld" value="117efdbee91be3b50">
+                    <input type="hidden" id="zctd" name="zctd" value="117efdbee91be2f71">
+                    <input type="hidden" id="document_domain" value="">
+                    <input type="hidden" id="zc_Url" value="zgnp-zngp.maillist-manage.com">
+                    <input type="hidden" id="new_optin_response_in" value="0">
+                    <input type="hidden" id="duplicate_optin_response_in" value="0">
+                    <input type="hidden" name="zc_trackCode" id="zc_trackCode" value="ZCFORMVIEW">
+                    <input type="hidden" id="zc_formIx" name="zc_formIx" value="3z78afb2f18d717dce851966988df10fe3b734a98b9f5b6818ed3632eb500f501e">
+                    <input type="hidden" id="viewFrom" value="URL_ACTION">
+                    <span style="display:none" id="dt_CONTACT_EMAIL">1,true,6,Contact Email,2</span>
+                    <span style="display:none" id="dt_FIRSTNAME">1,false,1,First Name,2</span>
+                    <span style="display:none" id="dt_LASTNAME">1,false,1,Last Name,2</span>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="zcOptinOverLay" oncontextmenu="return false" style="display:none;text-align:center;background-color:rgb(0,0,0);opacity:0.5;z-index:100;position:fixed;width:100%;top:0;left:0;height:100%;"></div>
+          <div id="zcOptinSuccessPopup" style="display:none;z-index:9999;width:800px;height:40%;top:84px;position:fixed;left:26%;background-color:#FFFFFF;border:1px solid #E6E6E6;box-shadow:0 1px 10px #424242;padding:35px;">
+            <span style="position:absolute;top:-16px;right:-14px;z-index:99999;cursor:pointer;" id="closeSuccess"><img src="https://ma.zoho.com/images/videoclose.png" alt="Close"></span>
+            <div id="zcOptinSuccessPanel"></div>
+          </div>
+        </section>
+
+        <!-- 2. NEWS ARTICLES AREA (EMPTY STATE) -->
+        <section class="news-articles-card" aria-labelledby="articles-heading">
+          <h2 id="articles-heading">Latest from the Studio</h2>
+          <div class="news-cards-grid">
+<a class="news-article-card" href="https://maudesgames.com/blog/six-games-six-different-ways-to-play/" aria-label="Read Six Games. Six Different Ways to Play.">
+              <div class="news-card-img-wrap">
+                <img src="https://maudesgames.com/wp-content/uploads/2026/12/mirror-meadows-official-compressed.webp" alt="Six Games. Six Different Ways to Play." loading="lazy">
+              </div>
+              <div class="news-card-body">
+                <div class="news-card-meta">
+                  <span class="article-cat-pill">Studio News</span>
+                  <span>December 15, 2026</span>
+                </div>
+                <h3 class="news-card-title">Six Games. Six Different Ways to Play.</h3>
+                <p class="news-card-excerpt">Less noise. More imagination. Better play. Maude Natasha shares the philosophy behind our six titles—from Cube Fall and Sky Runner to Natasha and the Beanstalk, Mirror Meadows, Office Odyssey, and FruitySmudge.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="mg-site-footer">
+      <div class="shell">
+        <div class="footer-main">
+          <a class="brand" href="https://maudesgames.com/" aria-label="Maude’s Games home">
+            <img src="https://maudesgames.com/wp-content/uploads/2026/12/mg-logo-compressed.webp" alt="Maude's Games Logo" width="46" height="46">
+            <span>Maude’s <em>Games</em></span>
+          </a>
+          
+          <!-- Social Channels -->
+          <div class="socials" aria-label="Social media channels">
+            <a href="https://www.facebook.com/MaudesGames" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/maudesgames" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              Instagram
+            </a>
+            <a href="https://x.com/MaudesGames" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              X
+            </a>
+            <a href="https://www.youtube.com/@MaudesGames" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube
+            </a>
+            <a href="https://www.linkedin.com/company/maudesgames" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.762-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://www.pinterest.com/MaudesGames" target="_blank" rel="noopener" aria-label="Pinterest">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 0a12 12 0 0 0-4.37 23.17c-.07-.99-.13-2.51.03-3.6l1.35-5.74s-.35-.69-.35-1.72c0-1.61.93-2.82 2.1-2.82.99 0 1.47.74 1.47 1.63 0 1-.64 2.49-.97 3.88-.28 1.15.58 2.09 1.71 2.09 2.06 0 3.64-2.17 3.64-5.29 0-2.77-1.99-4.71-4.83-4.71-3.29 0-5.23 2.47-5.23 5.02 0 .99.38 2.06.86 2.64.09.12.11.22.08.34-.09.36-.29 1.17-.33 1.33-.05.21-.17.26-.39.16-1.45-.67-2.35-2.79-2.35-4.48 0-3.65 2.65-7.01 7.65-7.01 4.02 0 7.14 2.86 7.14 6.69 0 3.99-2.52 7.21-6.01 7.21-1.17 0-2.28-.61-2.65-1.33l-.72 2.75c-.26 1.01-.97 2.27-1.44 3.05A12.007 12.007 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Pinterest
+            </a>
+            <a href="https://www.tiktok.com/@maudesgames" target="_blank" rel="noopener" aria-label="TikTok">
+              <svg class="soc-icon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+              TikTok
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-info-grid">
+          <div class="footer-col-about">
+            <div class="footer-brand-title">Maude’s Games</div>
+            <p class="footer-tagline">Arcade, action, adventure, and career-based games.</p>
+            <nav class="footer-nav-row" aria-label="Footer navigation">
+              <a href="https://maudesgames.com/#games" class="footer-nav-link">Explore the Games</a>
+              <span class="footer-sep">•</span>
+              <a href="https://maudesgames.com/#office-odyssey" class="footer-nav-link">Office Odyssey</a>
+              <span class="footer-sep">•</span>
+              <a href="https://maudesgames.com/#about" class="footer-nav-link">About</a>
+              <span class="footer-sep">•</span>
+              <a href="https://maudesgames.com/news/" class="footer-nav-link">News</a>
+              <span class="footer-sep">•</span>
+              <a href="https://maudesgames.com/blog/" class="footer-nav-link">Blog</a>
+              <span class="footer-sep">•</span>
+              <a href="mailto:info@maudesgames.com" class="footer-nav-link">Contact</a>
+            </nav>
+            <div class="footer-policy-row">
+              <a href="https://maudesgames.com/privacy-policy/website/" class="footer-policy-link">Website Privacy Policy</a>
+              <span class="footer-sep">·</span>
+              <a href="https://maudesgames.com/privacy-policy/" class="footer-policy-link">Game Privacy Policies</a>
+              <span class="footer-sep">·</span>
+              <a href="https://maudesgames.com/privacy-policy/natasha-and-the-beanstalk/" class="footer-policy-link">Natasha and the Beanstalk Policy</a>
+              <span class="footer-sep">·</span>
+              <a href="https://maudesgames.com/privacy-policy/mirror-meadows/" class="footer-policy-link">Mirror Meadows Policy</a>
+            <span class="footer-sep">·</span>
+            <a href="https://maudesgames.com/privacy-policy/fruity-smudge/" class="footer-policy-link">FruitySmudge Policy</a>
+              <span class="footer-sep">·</span>
+              <a href="https://maudesgames.com/privacy-policy/top-three/" class="footer-policy-link">Top Three Privacy Policy</a>
+              <span class="footer-sep">·</span>
+              <a href="https://maudesgames.com/privacy-policy/official-rules/" class="footer-policy-link">Leaderboard Official Rules</a>
+              <span class="footer-sep">·</span>
+              <button type="button" class="footer-policy-link btn-privacy-choices" id="btn-footer-privacy-choices" data-privacy-modal="true">Privacy Choices</button>
+            </div>
+          </div>
+
+          <div class="footer-col-contact">
+            <div class="footer-contact-title">Official Studio Contact</div>
+            <div class="footer-contact-item">
+              <span class="footer-contact-label">Email</span>
+              <a href="mailto:info@maudesgames.com" class="footer-contact-link">info@maudesgames.com</a>
+            </div>
+            <div class="footer-contact-item">
+              <span class="footer-contact-label">Phone</span>
+              <a href="tel:+17148802694" class="footer-contact-link">(714) 880-2694</a>
+            </div>
+            <div class="footer-contact-item">
+              <span class="footer-contact-label">Business mailing address</span>
+              <span class="footer-contact-val">9252 Garden Grove Blvd Ste 19, Garden Grove, CA 92844, United States</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <div>
+            <span>© <span id="year">2026</span> Maude’s Games. All rights reserved.</span>
+          </div>
+          <a href="mailto:info@maudesgames.com" class="footer-email">info@maudesgames.com</a>
+        </div>
+      </div>
+    </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button id="btn-back-to-top" class="btn-back-to-top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Privacy Choices & Opt-Out Modal (California CCPA / CPRA & Analytics) -->
+  <div id="mg-privacy-modal" class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" style="display: none;">
+      <div class="privacy-modal-dialog">
+        <div class="privacy-modal-header">
+          <div class="privacy-header-top">
+            <div class="privacy-modal-title" id="privacy-modal-title">Privacy Choices &amp; Telemetry Settings</div>
+            <button type="button" class="privacy-modal-close" id="btn-close-privacy-modal" aria-label="Close modal">&times;</button>
+          </div>
+        </div>
+        
+        <div class="privacy-modal-body">
+          <div class="policy-meta-badge">Studio Privacy Notice • CCPA / CPRA Compliant</div>
+          
+          <div class="privacy-status-box" id="privacy-status-box">
+            <div>
+              <div class="privacy-status-title">Analytics &amp; Telemetry Status</div>
+              <div class="privacy-status-val" id="privacy-status-text">Status: Active (Default)</div>
+            </div>
+            <button type="button" class="cookie-btn cookie-btn-optout" id="btn-modal-toggle-optout">Opt Out (Do Not Sell/Share)</button>
+          </div>
+
+          <div class="policy-doc">
+            <div class="policy-section-title">Notice for California Residents (CCPA / CPRA)</div>
+            <p>
+              If you are a California resident, you have the right under the California Consumer Privacy Act (CCPA) and California Privacy Rights Act (CPRA) to know what personal information is collected, and to opt out of the "sale" or "sharing" of personal data, including third-party analytics and performance cookies.
+            </p>
+
+            <div class="policy-section-title">How Information Is Used</div>
+            <p>
+              Maude’s Games does not sell your personal data for monetary value. We use privacy-compliant telemetry and analytics tools (such as aggregate page metrics and gameplay stability diagnostics) to ensure technical stability, diagnose crashes, and refine future titles.
+            </p>
+
+            <div class="policy-section-title">Exercising Your Opt-Out Rights</div>
+            <p>
+              Clicking <strong>"Opt Out (Do Not Sell/Share)"</strong> immediately disables non-essential analytics and tracking scripts for your browser session. You may update your preference at any time from this window or the website footer.
+            </p>
+
+            <div class="policy-section-title">Dedicated Privacy Policies</div>
+            <p>
+              Full, detailed privacy documentation for our studio website and individual mobile games are hosted on dedicated, separate pages:
+            </p>
+            <div class="modal-policy-links-card">
+            <a href="https://maudesgames.com/privacy-policy/website/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+              <span>Website Privacy Policy</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+            <a href="https://maudesgames.com/privacy-policy/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+              <span>All Game Privacy Policies (Index)</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+            <a href="https://maudesgames.com/privacy-policy/natasha-and-the-beanstalk/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+              <span>Natasha and the Beanstalk Privacy Policy</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+            <a href="https://maudesgames.com/privacy-policy/mirror-meadows/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+              <span>Mirror Meadows Privacy Policy</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+          <a href="https://maudesgames.com/privacy-policy/fruity-smudge/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+            <span>FruitySmudge Privacy Policy</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+            <a href="https://maudesgames.com/privacy-policy/top-three/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+              <span>Top Three Competition Privacy Policy</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+            <a href="https://maudesgames.com/privacy-policy/official-rules/" target="_blank" rel="noopener" class="modal-policy-link-btn">
+              <span>Leaderboard Challenge Official Rules</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+          </div>
+
+            <div class="policy-section-title">Official Studio Contact</div>
+            <div class="dev-info-box">
+              <div><strong>Developer/Publisher:</strong> Maude’s Games</div>
+              <div><strong>Email:</strong> <a href="mailto:info@maudesgames.com">info@maudesgames.com</a></div>
+              <div><strong>Phone:</strong> <a href="tel:+17148802694">(714) 880-2694</a></div>
+              <div><strong>Business mailing address:</strong> 9252 Garden Grove Blvd Ste 19, Garden Grove, CA 92844, United States</div>
+              <div><strong>Website:</strong> <a href="https://maudesgames.com/">https://maudesgames.com/</a></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="privacy-modal-footer">
+          <div class="privacy-footer-contact">
+            Questions? Contact <a href="mailto:info@maudesgames.com">info@maudesgames.com</a> or <a href="tel:+17148802694">(714) 880-2694</a>
+          </div>
+          <button type="button" class="cookie-btn cookie-btn-primary" id="btn-save-privacy-modal">Close Window</button>
+        </div>
+      </div>
+    </div>
+
+  <script>
+    // 1. Year update
+    const yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // 2. Mobile Menu Toggle
+    const mobileToggle = document.getElementById("mobile-toggle");
+    const navLinks = document.getElementById("nav-links");
+    if (mobileToggle && navLinks) {
+      mobileToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        mobileToggle.classList.toggle("active", isOpen);
+        mobileToggle.setAttribute("aria-expanded", isOpen);
+      });
+      navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          mobileToggle.classList.remove("active");
+          mobileToggle.setAttribute("aria-expanded", "false");
+          navLinks.classList.remove("open");
+        });
+      });
+    }
+
+    // 3. Smooth Back to Top
+    const backToTopBtn = document.getElementById("btn-back-to-top");
+    if (backToTopBtn) {
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          backToTopBtn.classList.add("visible");
+        } else {
+          backToTopBtn.classList.remove("visible");
+        }
+      }, { passive: true });
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // 3.5 Custom Themed Dropdown Controller
+    const selectWrap = document.getElementById("custom-genre-wrap");
+    const selectTrigger = document.getElementById("custom-genre-trigger");
+    const selectValue = document.getElementById("custom-genre-value");
+    const selectMenu = document.getElementById("custom-genre-menu");
+    const selectOptions = document.querySelectorAll(".custom-select-option");
+    const nativeSelect = document.getElementById("news-genre");
+
+    if (selectWrap && selectTrigger && selectMenu) {
+      const toggleMenu = (open) => {
+        const isOpen = open !== undefined ? open : !selectWrap.classList.contains("open");
+        selectWrap.classList.toggle("open", isOpen);
+        selectTrigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      };
+
+      selectTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      selectOptions.forEach(opt => {
+        const selectOpt = () => {
+          const val = opt.getAttribute("data-value");
+          if (selectValue) selectValue.textContent = val;
+          if (nativeSelect) {
+            nativeSelect.value = val;
+            nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
+          }
+          selectOptions.forEach(o => {
+            const isMatch = o === opt;
+            o.classList.toggle("selected", isMatch);
+            o.setAttribute("aria-selected", isMatch ? "true" : "false");
+          });
+          toggleMenu(false);
+          selectTrigger.focus();
+        };
+
+        opt.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectOpt();
+        });
+
+        opt.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectOpt();
+          }
+        });
+      });
+
+      // Close on click outside
+      document.addEventListener("click", (e) => {
+        if (!selectWrap.contains(e.target)) {
+          toggleMenu(false);
+        }
+      });
+
+      // Close on Escape
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && selectWrap.classList.contains("open")) {
+          toggleMenu(false);
+          selectTrigger.focus();
+        }
+      });
+    }
+
+    // 4. Newsletter signup (Zoho Campaigns official embed, shown on the page instead of a pop-up window)
+    const urlParams = new URLSearchParams(window.location.search);
+    const alertConfirmed = document.getElementById("alert-confirmed-success");
+    const alertInfo = document.getElementById("alert-info-note");
+    if (alertConfirmed && (urlParams.get("confirmed") === "1" || urlParams.get("subscribe") === "confirmed")) {
+      alertConfirmed.classList.add("show");
+    }
+
+    const zcFormId = "sf3z78afb2f18d717dce851966988df10fe3b734a98b9f5b6818ed3632eb500f501e";
+    window["runOnFormSubmit_" + zcFormId] = function () {};
+    const zcWrap = document.getElementById(zcFormId);
+    if (zcWrap) {
+      const zcConsent = document.getElementById("news-consent");
+      const zcErr = document.getElementById("alert-form-error");
+      const zcBtn = document.getElementById("zcWebOptin");
+      const zcBtnLabel = zcBtn ? zcBtn.querySelector("span") : null;
+      const zcBtnText = zcBtnLabel ? zcBtnLabel.textContent : "";
+      const zcForm = document.getElementById("zcampaignOptinForm");
+      let zcDone = false;
+      let zcReady = false;
+      let zcLoadTimer = null;
+      let zcHttpError = false;   // Zoho's server answered the signup request with an error (for example HTTP 500)
+      let zcFailed = false;      // this attempt has already been handled as a failure
+      let zcRetries = 0;
+      let zcAutoRetry = false;
+      let zcLast = { e: "", n: "" };
+      const zcEmailEl = document.getElementById("EMBED_FORM_EMAIL_LABEL");
+      const zcNameEl = document.getElementById("FIRSTNAME");
+      (function () {
+        const xo = XMLHttpRequest.prototype.open;
+        XMLHttpRequest.prototype.open = function (method, url) {
+          try {
+            if (String(url).indexOf("weboptin") > -1) {
+              this.addEventListener("load", () => { if (this.status >= 400) zcHttpError = true; });
+              this.addEventListener("error", () => { zcHttpError = true; });
+            }
+          } catch (e) {}
+          return xo.apply(this, arguments);
+        };
+      })();
+
+      const showMsg = (text) => {
+        if (!zcErr) return;
+        const sp = zcErr.querySelector("span");
+        if (sp) sp.textContent = text;
+        zcErr.classList.add("show");
+      };
+
+      function stopLoading() {
+        clearTimeout(zcLoadTimer);
+        if (!zcBtn) return;
+        zcBtn.classList.remove("is-loading");
+        zcBtn.removeAttribute("aria-busy");
+        if (zcBtnLabel) zcBtnLabel.textContent = zcBtnText;
+      }
+      function startLoading() {
+        if (!zcBtn || zcDone || zcBtn.classList.contains("is-loading")) return;
+        zcBtn.classList.add("is-loading");
+        zcBtn.setAttribute("aria-busy", "true");
+        if (zcBtnLabel) zcBtnLabel.textContent = "Joining...";
+        // Zoho shows its own box when its validation fails -> stop the loader
+        setTimeout(() => {
+          const v = document.getElementById("errorMsgDiv");
+          if (v && v.style.display !== "none") stopLoading();
+        }, 600);
+        // Safety net so the button can never stay stuck
+        zcLoadTimer = setTimeout(() => {
+          if (!zcDone) { zcRetries = 1; fail(); }
+        }, 15000);
+      }
+
+      // Show Zoho's thank-you text (from whichever way Zoho delivers it) inside the page
+      function restoreFields() {
+        // Zoho clears the form after every attempt: give the visitor their entries back
+        if (zcEmailEl) zcEmailEl.value = zcLast.e;
+        if (zcNameEl) zcNameEl.value = zcLast.n;
+        if (zcConsent) zcConsent.checked = true;
+      }
+      function fail() {
+        if (zcDone || zcFailed) return;
+        zcFailed = true;
+        restoreFields();
+        if (zcRetries < 1) {
+          // one automatic retry (a temporary Zoho server error often passes on a second try)
+          zcRetries++;
+          setTimeout(() => {
+            if (!zcBtn) return;
+            zcBtn.classList.remove("is-loading");
+            zcAutoRetry = true;
+            zcBtn.click();
+          }, 1500);
+          return;
+        }
+        zcRetries = 0;
+        stopLoading();
+        showMsg("We could not complete your signup right now. Please try again in a few minutes.");
+      }
+      function hideNotes() {
+        [zcErr, alertConfirmed, alertInfo].forEach((el) => { if (el) el.classList.remove("show"); });
+      }
+      function showInfo(text) {
+        hideNotes();
+        if (!alertInfo) return;
+        const sp = alertInfo.querySelector("span");
+        if (sp) sp.textContent = text;
+        alertInfo.classList.add("show");
+      }
+      function showZohoResult(html) {
+        if (zcDone || zcFailed) return;
+        // Plain text of whatever Zoho sent back, used to recognise the three cases
+        const plain = String(html).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+        // CASE: this address unsubscribed earlier. Zoho answers with its own "Resubscribe" page (which would email
+        // the person). We never show that page: show our own note instead.
+        if (/has been inactive/i.test(plain) && /resubscribe/i.test(plain)) {
+          zcDone = true;
+          stopLoading();
+          showInfo("This email address unsubscribed from our newsletter earlier, so we can\u2019t add it again automatically. If you\u2019d like to rejoin, please contact us.");
+          return;
+        }
+        if (zcHttpError) { fail(); return; }
+        let head = "";
+        let msg = "";
+        try {
+          const d = new DOMParser().parseFromString(html, "text/html");
+          const h = d.querySelector('[changetype="THANKS_HEADER"]');
+          const m = d.querySelector('[changetype="THANKS_MESSAGE_DESCRIPTION"]');
+          head = h ? h.textContent.trim() : "";
+          msg = m ? m.textContent.trim() : "";
+        } catch (e) {}
+        // Only a real thank-you page from Zoho counts as success
+        if (!head && !msg) { fail(); return; }
+        zcDone = true;
+        stopLoading();
+        // CASE: already subscribed (Zoho: "Heads Up! ... you've already signed up")
+        if (/already (signed up|a part|subscribed)/i.test(head + " " + msg)) {
+          showInfo("You\u2019re already subscribed. Thank you for being part of the Maude\u2019s Games newsletter!");
+          return;
+        }
+        // CASE: new subscriber (Zoho sends its welcome email)
+        hideNotes();
+        if (alertConfirmed) {
+          const sp = alertConfirmed.querySelector("span");
+          if (sp) sp.textContent = (head && msg) ? (head.replace(/[.!?\s]+$/, "") + "! " + msg) : (msg || head);
+          alertConfirmed.classList.add("show");
+        }
+      }
+
+      // Zoho's script writes its thank-you page into a pop-up window. Browsers (especially phones) block that,
+      // and then it never sends the signup. Give it a stand-in window and show the result on the page instead.
+      function installFakePopup() {
+        const realOpen = window.open;
+        window.open = function () {
+          window.open = realOpen;
+          let html = "";
+          return {
+            document: { body: { innerHTML: "" }, write: (h) => { html += h; }, close: () => showZohoResult(html) },
+            window: { history: { pushState: () => {} }, location: {} },
+            location: {},
+            focus: () => {},
+            close: () => {}
+          };
+        };
+        setTimeout(() => { if (window.open !== realOpen) window.open = realOpen; }, 20000);
+      }
+
+      // Some Zoho replies (for example "already subscribed") are drawn in Zoho's own overlay instead:
+      // read that text, show it in our box, and hide Zoho's overlay.
+      const zcPanel = document.getElementById("zcOptinSuccessPanel");
+      if (zcPanel && window.MutationObserver) {
+        new MutationObserver(() => {
+          if (!zcPanel.innerHTML.trim()) return;
+          showZohoResult(zcPanel.innerHTML);
+          const hide = () => {
+            ["zcOptinOverLay", "zcOptinSuccessPopup"].forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.style.display = "none";
+            });
+          };
+          hide();
+          setTimeout(hide, 300);
+          setTimeout(hide, 1200);
+        }).observe(zcPanel, { childList: true, subtree: true });
+      }
+
+      // This listener only (1) checks the consent box and (2) prepares the page before Zoho's own click handler runs
+      zcWrap.addEventListener("click", (e) => {
+        if (!e.target.closest("#zcWebOptin")) return;
+        if (!zcReady) return; // handled by the 'still loading' listener below
+        if (zcConsent && !zcConsent.checked) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          showMsg("Please tick the box to agree to receive our emails.");
+          zcConsent.focus();
+          return;
+        }
+        if (zcErr) zcErr.classList.remove("show");
+        if (alertConfirmed) alertConfirmed.classList.remove("show");
+        if (alertInfo) alertInfo.classList.remove("show");
+        if (!zcAutoRetry) {
+          zcRetries = 0;
+          zcLast = { e: zcEmailEl ? zcEmailEl.value : "", n: zcNameEl ? zcNameEl.value : "" };
+        }
+        zcAutoRetry = false;
+        zcDone = false;
+        zcFailed = false;
+        zcHttpError = false;
+        installFakePopup();
+        // start the loader after Zoho's click handler has run, so it can never interfere with it
+        setTimeout(startLoading, 0);
+      }, true);
+
+      // Zoho resets the form once its request has finished: if nothing was shown by then, say so
+      if (zcForm) zcForm.addEventListener("reset", () => setTimeout(() => {
+        if (!zcDone) fail();
+      }, 1500));
+
+      // Zoho's official script does the validation, the request and the reply
+      const zcUnavailable = () => showMsg("Sorry, the signup form could not load. Please refresh the page and try again.");
+      const zcScript = document.createElement("script");
+      zcScript.src = "https://ma.zoho.com/js/optin.min.js";
+      // Zoho's setupSF waits for DOMContentLoaded unless the page reports "complete". On a busy page its script can
+      // arrive after that event has already fired, so it would never attach to the button. We tell it the page is
+      // ready for the duration of the call, which makes it attach immediately in every situation.
+      const zcInit = () => {
+        if (typeof setupSF !== "function") { zcUnavailable(); return; }
+        let patched = false;
+        try {
+          if (document.readyState !== "complete") {
+            Object.defineProperty(document, "readyState", { configurable: true, get: () => "complete" });
+            patched = true;
+          }
+        } catch (e) {}
+        try {
+          setupSF(zcFormId, "ZCFORMVIEW", false, "light", false, "undefined");
+          zcReady = true;
+        } catch (e) {
+          zcUnavailable();
+        } finally {
+          if (patched) { try { delete document.readyState; } catch (e) {} }
+        }
+      };
+      zcScript.onload = zcInit;
+      zcScript.onerror = zcUnavailable;
+      document.head.appendChild(zcScript);
+      // If someone clicks before Zoho's script has loaded, say so instead of failing silently
+      zcWrap.addEventListener("click", (e) => {
+        if (!zcReady && e.target.closest("#zcWebOptin")) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          showMsg("The signup form is still loading. Please wait a moment and try again.");
+        }
+      }, true);
+    }
+
+    // 5. Privacy Choices Modal Logic (WordPress & Vanilla Web Resilient)
+    function getPrivacyModal() {
+      return document.getElementById("mg-privacy-modal");
+    }
+
+    let isOptedOut = false;
+    try {
+      isOptedOut = localStorage.getItem("mg_analytics_optout") === "true";
+    } catch (e) {}
+
+    function updatePrivacyUI() {
+      const privacyStatusText = document.getElementById("privacy-status-text");
+      const toggleOptOutBtn = document.getElementById("btn-modal-toggle-optout");
+      if (privacyStatusText && toggleOptOutBtn) {
+        if (isOptedOut) {
+          privacyStatusText.textContent = "Status: Opted Out (Telemetry Disabled)";
+          toggleOptOutBtn.textContent = "Enable Analytics";
+          toggleOptOutBtn.classList.add("cookie-btn-opted");
+        } else {
+          privacyStatusText.textContent = "Status: Active (Default)";
+          toggleOptOutBtn.textContent = "Opt Out (Do Not Sell/Share)";
+          toggleOptOutBtn.classList.remove("cookie-btn-opted");
+        }
+      }
+    }
+
+    window.openPrivacyModal = function(e) {
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      const modal = getPrivacyModal();
+      if (!modal) return;
+      if (modal.parentElement && modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+      }
+      updatePrivacyUI();
+      modal.style.setProperty("display", "flex", "important");
+      modal.style.setProperty("opacity", "1", "important");
+      modal.style.setProperty("visibility", "visible", "important");
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+    };
+
+    window.closePrivacyModal = function(e) {
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      const modal = getPrivacyModal();
+      if (!modal) return;
+      modal.style.setProperty("display", "none", "important");
+      modal.style.setProperty("opacity", "0", "important");
+      modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    };
+
+    // Close buttons & opt-out toggle with capturing event delegation
+    document.addEventListener("click", function(e) {
+      if (e.target.closest("#btn-close-privacy-modal, #btn-save-privacy-modal")) {
+        e.preventDefault();
+        window.closePrivacyModal(e);
+        return;
+      }
+
+      const modal = getPrivacyModal();
+      if (modal && e.target === modal) {
+        window.closePrivacyModal(e);
+        return;
+      }
+
+      if (e.target.closest("#btn-modal-toggle-optout")) {
+        e.preventDefault();
+        isOptedOut = !isOptedOut;
+        try {
+          localStorage.setItem("mg_analytics_optout", isOptedOut ? "true" : "false");
+        } catch (err) {}
+        updatePrivacyUI();
+        return;
+      }
+
+      const trigger = e.target.closest("#btn-footer-privacy-choices, .btn-privacy-choices, [data-privacy-modal], a[href*='#privacy-choices'], a[href$='#privacy-choices']");
+      if (trigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.openPrivacyModal(e);
+        return;
+      }
+
+      const clickable = e.target.closest("a, button");
+      if (clickable && /privacy\s*choice/i.test(clickable.textContent || "")) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.openPrivacyModal(e);
+      }
+    }, true);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const modal = getPrivacyModal();
+        if (modal && (modal.classList.contains("open") || modal.style.display === "flex")) {
+          window.closePrivacyModal(e);
+        }
+      }
+    });
+
+    // Deep link support via hash (#privacy-choices)
+    const checkUrlPrivacyHash = () => {
+      const hash = window.location.hash.toLowerCase();
+      if (hash.includes("privacy-choices") || hash.includes("california-notice")) {
+        window.openPrivacyModal();
+      }
+    };
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", checkUrlPrivacyHash);
+    } else {
+      checkUrlPrivacyHash();
+    }
+    window.addEventListener("hashchange", checkUrlPrivacyHash);
+    // Sticky Header Scroll Effect
+    const siteHeader = document.querySelector(".site-header");
+    if (siteHeader) {
+      const onHeaderScroll = () => {
+        siteHeader.classList.toggle("scrolled", window.scrollY > 30);
+      };
+      onHeaderScroll();
+      window.addEventListener("scroll", onHeaderScroll, { passive: true });
+    }
+  </script>
+
+<!-- BEGIN SHARED SITE CHROME SCRIPT -->
+<script>
+/* Shared navigation and Privacy Choices controls for every public page. */
+(() => {
+  function initSiteChrome() {
+    if (document.documentElement.dataset.siteChromeReady === 'true') return;
+    const originalHeader = document.querySelector('[data-site-header="true"]');
+    const originalFooter = document.getElementById('mg-site-footer');
+    const originalModal = document.getElementById('mg-privacy-modal');
+    if (!originalHeader || !originalFooter || !originalModal) return;
+    document.documentElement.dataset.siteChromeReady = 'true';
+
+    // Retire legacy per-page listeners and escape transformed WordPress wrappers.
+    const header = originalHeader.cloneNode(true);
+    const footer = originalFooter.cloneNode(true);
+    const modal = originalModal.cloneNode(true);
+    originalHeader.replaceWith(header);
+    originalFooter.replaceWith(footer);
+    originalModal.replaceWith(modal);
+    document.body.prepend(header);
+    document.body.append(footer, modal);
+
+    const toggle = header.querySelector('#mobile-toggle');
+    const nav = header.querySelector('#nav-links');
+    function setMenu(open) {
+      nav.classList.toggle('open', open);
+      toggle.classList.toggle('active', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+    toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    const desktop = window.matchMedia('(min-width: 1025px)');
+    desktop.addEventListener('change', event => { if (event.matches) setMenu(false); });
+    let headerScrolled = null;
+    let headerFrame = 0;
+    const updateHeader = () => {
+      headerFrame = 0;
+      const scrolled = window.scrollY > 30;
+      if (scrolled !== headerScrolled) {
+        headerScrolled = scrolled;
+        header.classList.toggle('scrolled', scrolled);
+      }
+    };
+    window.addEventListener('scroll', () => {
+      if (!headerFrame) headerFrame = requestAnimationFrame(updateHeader);
+    }, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+    updateHeader();
+    const year = footer.querySelector('#year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    const stored = key => {
+      try { return localStorage.getItem(key); } catch { return null; }
+    };
+    const store = (key, value) => {
+      try { localStorage.setItem(key, value); } catch { /* Storage may be blocked. */ }
+    };
+    let optedOut = stored('mg_privacy_choice') === 'opted_out' ||
+      stored('mg_analytics_optout') === 'true';
+    const status = modal.querySelector('#privacy-status-text');
+    const statusBox = modal.querySelector('#privacy-status-box');
+    const optOut = modal.querySelector('#btn-modal-toggle-optout');
+    let returnFocus = null;
+    function updatePrivacyUI() {
+      status.textContent = optedOut ? 'Status: Opted-Out (Analytics Disabled)' : 'Status: Active (Analytics Allowed)';
+      statusBox.classList.toggle('opted-out', optedOut);
+      optOut.textContent = optedOut ? 'Re-Enable Analytics' : 'Opt Out (Do Not Sell/Share)';
+      optOut.classList.toggle('cookie-btn-primary', optedOut);
+      optOut.classList.toggle('cookie-btn-optout', !optedOut);
+      window.mg_analytics_opted_out = optedOut;
+      window['ga-disable-analytics'] = optedOut;
+    }
+    function openPrivacy(event) {
+      if (event) event.preventDefault();
+      if (!modal.classList.contains('open')) returnFocus = document.activeElement;
+      updatePrivacyUI();
+      modal.style.removeProperty('display');
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modal.querySelector('#btn-close-privacy-modal').focus({ preventScroll: true });
+    }
+    function closePrivacy(event) {
+      if (event) event.preventDefault();
+      modal.classList.remove('open');
+      modal.style.removeProperty('display');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+    }
+    window.openPrivacyModal = openPrivacy;
+    window.closePrivacyModal = closePrivacy;
+    modal.setAttribute('aria-hidden', 'true');
+
+    // Capture these shared controls before old page-specific handlers/inline calls.
+    document.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const target = event.target;
+      if (target.closest('#mg-site-footer #btn-footer-privacy-choices, #btn-view-privacy-modal')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        openPrivacy();
+      } else if (target.closest('#mg-privacy-modal #btn-close-privacy-modal, #mg-privacy-modal #btn-save-privacy-modal') || target === modal) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closePrivacy();
+      } else if (target.closest('#mg-privacy-modal #btn-modal-toggle-optout')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        optedOut = !optedOut;
+        store('mg_analytics_optout', String(optedOut));
+        store('mg_privacy_choice', optedOut ? 'opted_out' : 'accepted');
+        updatePrivacyUI();
+        document.getElementById('mg-cookie-banner')?.classList.remove('show');
+      }
+    }, true);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        setMenu(false);
+        if (modal.classList.contains('open')) {
+          event.stopImmediatePropagation();
+          closePrivacy();
+        }
+      }
+      if (event.key === 'Tab' && modal.classList.contains('open')) {
+        const items = [...modal.querySelectorAll('a[href], button:not([disabled])')];
+        const first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault(); first.focus();
+        }
+      }
+    }, true);
+    const checkHash = () => {
+      const params = new URLSearchParams(location.search);
+      if (location.hash === '#privacy-choices' || params.get('privacy') === 'choices' || params.get('policy') === 'choices') openPrivacy();
+    };
+    window.addEventListener('hashchange', checkHash);
+    checkHash();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSiteChrome);
+  else initSiteChrome();
+})();
+
+</script>
+<!-- END SHARED SITE CHROME SCRIPT -->
+
+</body>
+</html>
