@@ -40,3 +40,6 @@ Thumbs.db
 *.psd
 *.ai
 *.eps
+
+# Code-generated README controls only; client artwork remains ignored.
+!docs/buttons/*.svg

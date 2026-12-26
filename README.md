@@ -7,7 +7,7 @@
 Arcade, action, and career-themed games brought together through a responsive game-studio experience.
 
 <p>
-<a href="https://maudesgames.com/"><img src="https://img.shields.io/badge/Visit_Website-FFAE00?style=for-the-badge&amp;labelColor=111927" height="32" alt="Visit Maude's Games"></a> <a href="https://maudesgames.com/#games"><img src="https://img.shields.io/badge/Explore_Games-00D2FF?style=for-the-badge&amp;labelColor=111927" height="32" alt="Explore games"></a>
+<a href="https://maudesgames.com/"><img src="./docs/buttons/visit.svg" height="40" alt="Visit website"></a> <a href="https://maudesgames.com/#games"><img src="./docs/buttons/games.svg" height="40" alt="Explore games"></a>
 </p>
 
 </div>
@@ -75,5 +75,5 @@ Consistent navigation and shared page elements help players move between browsin
 ---
 
 <p align="center">
-<a href="https://maudesgames.com/"><img src="https://img.shields.io/badge/Explore_Maude's_Games-FFAE00?style=for-the-badge" height="32" alt="Explore Maude's Games"></a> <a href="https://maudesgames.com/#contact"><img src="https://img.shields.io/badge/Contact_The_Studio-00D2FF?style=for-the-badge" height="32" alt="Contact the studio"></a>
+<a href="https://maudesgames.com/"><img src="./docs/buttons/studio.svg" height="40" alt="Explore studio"></a> <a href="https://maudesgames.com/#contact"><img src="./docs/buttons/contact.svg" height="40" alt="Contact studio"></a>
 </p>
